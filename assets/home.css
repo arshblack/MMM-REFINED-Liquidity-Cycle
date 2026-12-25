@@ -7,7 +7,7 @@
 .stage::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,6,.94) 12%,rgba(5,5,6,.62) 34%,transparent 54%)}
 .home .stop{position:relative;z-index:1;height:145vh;height:145svh;padding:0;pointer-events:none}
 .home .stop.last{height:100vh;height:100svh}
-.home .stop{scroll-margin-top:-84px}.home #founder{scroll-margin-top:calc(100vh - 250px)}
+.home .stop{scroll-margin-top:-84px}
 .stop .panel{position:sticky;top:0;height:100vh;height:100svh;max-width:1200px;margin:0 auto;padding:110px 32px 60px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .stop .panel>*{pointer-events:auto;max-width:min(560px,44vw)}
 .home h1,.home h2{font:620 clamp(44px,5.6vw,88px)/.95 var(--sans);font-stretch:112%;letter-spacing:-.035em;color:#fff;text-wrap:balance}
