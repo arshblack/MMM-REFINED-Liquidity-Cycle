@@ -1,1 +1,1 @@
-<a class="go" href="{{ include.step.url | relative_url }}" data-lesson="{{ include.step.id }}" data-minutes="{{ include.step.minutes }}">{{ include.step.title }} <small>{{ include.step.minutes }} min</small></a>
+{% assign n = include.n | plus: 0 %}{% assign step = site.data.journey[n] %}<a class="go" href="{{ step.url | relative_url }}" data-lesson="{{ step.id }}" data-minutes="{{ step.minutes }}">{{ step.title }} <small>{{ step.minutes }} min</small></a>

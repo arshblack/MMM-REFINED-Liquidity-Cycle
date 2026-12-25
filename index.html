@@ -22,40 +22,40 @@ scripts: [gold, home]
 <section class="stop" id="start" data-stamp="PIP|LESSON|1"><div class="panel">
   <h2>Gold moves $1. You feel <output id="lotMoney" for="lot">$10</output>.</h2>
   <label class="slide needs-js"><span id="lotSize">0.10 lots</span><input type="range" id="lot" min="0.01" max="1" step="0.01" value="0.10" aria-label="Lot size"></label>
-  {% include lesson-link.html step=j[0] %}
+  {% include lesson-link.html n="0" %}
   <p class="fine">At 100 oz per lot. Check your broker's.</p>
 </div></section>
 
 <section class="stop" id="stop-2" data-stamp="WIDER|LESSON|2"><div class="panel">
   <h2>You're too close.</h2>
   <div class="ask-row needs-js"><button type="button" id="zoom" aria-pressed="false">Zoom out</button></div>
-  {% include lesson-link.html step=j[1] %}
+  {% include lesson-link.html n="1" %}
 </div></section>
 
 <section class="stop" id="stop-3" data-stamp="WHO?|LESSON|3"><div class="panel">
   <h2>Who pushed it up there?</h2>
   <div class="ask ask-row needs-js" role="group" aria-label="Who pushed it up there?" data-reply="Nobody can tell from a chart."><button type="button" aria-pressed="false">Banks</button><button type="button" aria-pressed="false">Robots</button><button type="button" aria-pressed="false">No idea</button></div>
   <p class="reply" role="status"></p>
-  {% include lesson-link.html step=j[2] %}
+  {% include lesson-link.html n="2" %}
 </div></section>
 
 <section class="stop" id="stop-4" data-stamp="SWEEP|LESSON|4"><div class="panel">
   <h2>Sweep, or not?</h2>
   <div class="ask ask-row needs-js" role="group" aria-label="Sweep, or not?" data-reply="Not. It closed past the line."><button type="button" aria-pressed="false">Sweep</button><button type="button" aria-pressed="false">Not</button></div>
   <p class="reply" role="status"></p>
-  {% include lesson-link.html step=j[3] %}
+  {% include lesson-link.html n="3" %}
 </div></section>
 
 <section class="stop" id="stop-5" data-stamp="CLOCK|LESSON|5"><div class="panel">
   <h2>Who's awake?</h2>
   <div class="clocks needs-js"><div data-zone="Europe/London"><span>London</span><b>--:--</b><i></i></div><div data-zone="America/New_York"><span>New York</span><b>--:--</b><i></i></div></div>
-  {% include lesson-link.html step=j[4] %}
+  {% include lesson-link.html n="4" %}
 </div></section>
 
 <section class="stop" id="stop-6" data-stamp="PLAN|LESSON|6"><div class="panel">
   <h2>What would prove you wrong?</h2>
   <div class="write needs-js"><input id="wrong" type="text" maxlength="240" placeholder="Price closes below…" aria-label="What would prove you wrong?" autocomplete="off"><a href="{{ '/tools/#plan' | relative_url }}">Finish the plan</a></div>
-  {% include lesson-link.html step=j[5] %}
+  {% include lesson-link.html n="5" %}
 </div></section>
 
 <section class="stop last" id="community"><div class="panel">
