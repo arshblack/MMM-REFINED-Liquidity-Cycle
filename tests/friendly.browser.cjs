@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const base = process.env.SITE_URL || 'http://127.0.0.1:4173';
-const pages = ['/', '/learn/', '/learn/start-here/', '/learn/glossary/', '/tools/', '/desk/', '/method/', '/gold-notes/', '/gold-notes/what-is-xauusd/', '/gold-notes/gold-pips-points/', '/gold-notes/what-moves-gold/', '/learn/tracks/read-structure/', '/learn/tracks/hunt-liquidity/', '/learn/tracks/time-the-killzone/', '/learn/tracks/master-the-mind/', '/learn/tracks/read-structure/h1-bias-before-m15/', '/learn/tracks/hunt-liquidity/what-a-sweep-does-not-prove/', '/learn/tracks/hunt-liquidity/sweep-that-isnt/', '/learn/tracks/time-the-killzone/when-london-matters/', '/learn/tracks/master-the-mind/pre-trade-journal/', '/tracker/'];
+const pages = ['/', '/learn/', '/learn/start-here/', '/learn/glossary/', '/tools/', '/desk/', '/method/', '/gold-notes/', '/gold-notes/what-is-xauusd/', '/gold-notes/gold-pips-points/', '/gold-notes/what-moves-gold/', '/learn/tracks/read-structure/', '/learn/tracks/hunt-liquidity/', '/learn/tracks/time-the-killzone/', '/learn/tracks/master-the-mind/', '/learn/tracks/read-structure/h1-bias-before-m15/', '/learn/tracks/hunt-liquidity/what-a-sweep-does-not-prove/', '/learn/tracks/hunt-liquidity/sweep-that-isnt/', '/learn/tracks/time-the-killzone/when-london-matters/', '/learn/tracks/master-the-mind/pre-trade-journal/', '/tracker/', '/app/'];
 
 (async () => {
   const browser = await chromium.launch({ headless: true, ...(process.env.BROWSER_EXECUTABLE ? { executablePath: process.env.BROWSER_EXECUTABLE } : {}) });

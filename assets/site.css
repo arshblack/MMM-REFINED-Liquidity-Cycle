@@ -232,3 +232,5 @@ footer.sf{background:rgba(12,10,8,.38)!important}
 .plan-act .b{white-space:nowrap}
 @media(max-width:700px){.sf-links{justify-content:space-between;gap:2px 14px}}
 .home footer.sf{background:#1a1816!important;z-index:60}
+.mobile-nav a.mn-app{border:0;margin-top:14px;padding:12px 0;text-align:center;color:var(--sn-goldl);font-weight:600}
+@media(max-width:700px){.sf-links{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between}}

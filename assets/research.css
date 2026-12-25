@@ -212,3 +212,5 @@
 .desk-panel h2{font-weight:600}.desk-guide a{align-items:center}
 
 .desk-panel{background:#23201c!important;box-shadow:none!important}#event-calendar h3{color:var(--ink);font-weight:600}
+.tv-alt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--ink2);font-size:16px}.tv-alt a{color:var(--aqua);padding:10px;text-underline-offset:4px}.tv-shell .tradingview-widget-container{position:relative;z-index:1;pointer-events:none}.tv-shell .tradingview-widget-container iframe{pointer-events:auto}
+@media(pointer:coarse){.tv-shield:not(:has(~* iframe)){display:none}}

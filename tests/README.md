@@ -11,3 +11,5 @@ The preview renderer used in local development is not a native Jekyll build. Con
 Run `node tests/friendly.browser.cjs` to check lesson progress, search, tap-to-explain terms, folded lesson text, hidden quiz answers, the homepage tools, the trade plan builder, redirects from old homepage links, internal links and mobile overflow on every page.
 
 With the site served locally, run `node --test tests/ask.test.cjs` to check the Ask box: everyday phrasings reach the right answer, requests for trade calls are declined, and off-topic questions are not guessed at. Answers live in `_data/answers.yml`; add a new question there and, if it matters, a phrasing to the test.
+
+Run `node tests/app.browser.cjs` to check the installable app: valid icons, lessons and Ask with no connection, and that the tracker is never stored. The news calendar reads `_data/events.yml`; add the next year's official dates before each December.

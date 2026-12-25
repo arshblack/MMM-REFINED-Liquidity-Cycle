@@ -9,6 +9,7 @@ permalink: /sitemap.xml
   <url><loc>{{ '/learn/start-here/' | absolute_url }}</loc></url>
   <url><loc>{{ '/learn/glossary/' | absolute_url }}</loc></url>
   <url><loc>{{ '/tools/' | absolute_url }}</loc></url>
+  <url><loc>{{ '/app/' | absolute_url }}</loc></url>
   <url><loc>{{ '/desk/' | absolute_url }}</loc></url>
   <url><loc>{{ '/method/' | absolute_url }}</loc></url>
   <url><loc>{{ '/gold-notes/' | absolute_url }}</loc></url>

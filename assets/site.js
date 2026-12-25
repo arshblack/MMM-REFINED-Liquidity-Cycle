@@ -10,6 +10,9 @@
   $$('.tabbar [data-tab]').forEach(a => { if (a.dataset.tab === section) a.setAttribute('aria-current', 'page'); });
   $$('.sn-links a').forEach(a => { if (a.pathname === here) a.setAttribute('aria-current', 'page'); });
 
+  /* opens without signal, and can live on the home screen */
+  if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+
   /* reading progress */
   const bar = $('.read-progress');
   if (bar) {
