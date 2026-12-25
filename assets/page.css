@@ -65,3 +65,4 @@ body.pg{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-web
   .rows a{display:block;padding:18px 4px}.rows strong{font-size:23px}.rows span{display:block;margin-top:6px;font-size:14px}
   .plan,.tool-in .foundation-lab{padding:16px}.plan-act .b{flex:1 1 140px}
 }
+.pg .gap{max-width:760px;margin:0 auto;padding:48px 24px 90px;border:0}.gap svg{display:block;width:100%;height:auto;margin-bottom:34px}.gap h1{margin:0 0 12px;font:600 clamp(36px,8vw,64px)/1.04 var(--display);letter-spacing:-.02em}.gap p{margin:0 0 26px;color:var(--ink2);font-size:18px}.gap-go{display:flex;flex-wrap:wrap;gap:12px}

@@ -84,6 +84,8 @@ const pages = ['/', '/learn/', '/learn/start-here/', '/learn/glossary/', '/tools
     await page.locator('.ask-reply', { hasText: 'The close.' }).waitFor();
     await page.locator('#finderInput').fill('who won the world cup'); await page.keyboard.press('Enter');
     await page.locator('.pour.is-steel', { hasText: "isn't in the lessons yet" }).waitFor();
+    await page.keyboard.press('Escape'); await page.keyboard.press('/');
+    assert.ok(await page.locator('#finder').isVisible(), 'the / shortcut reopens the box');
     await page.keyboard.press('Escape');
 
     await page.goto(base + '/learn/tracks/hunt-liquidity/what-a-sweep-does-not-prove/');

@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A private 30-day trading discipline tracker for the Refined Liquidity community.">
   <title>30-Day Discipline Tracker | Refined Liquidity</title>
+  <link rel="canonical" href="https://refined.automationssaas.com/tracker/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="30 days. Did you follow your plan?">
+  <meta property="og:description" content="A private 30-day trading discipline tracker for the Refined Liquidity community.">
+  <meta property="og:url" content="https://refined.automationssaas.com/tracker/">
+  <meta property="og:image" content="https://refined.automationssaas.com/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -49,7 +56,7 @@
         <div class="workspace-head">
           <div>
             <p class="eyebrow">30-day discipline challenge</p>
-            <h1>Make the process visible.</h1>
+            <h2 class="as-h1">Make the process visible.</h2>
             <p class="lede">Your journal is private. The score measures whether you followed your rules, not whether the market rewarded you.</p>
           </div>
           <div class="workspace-meta">
@@ -119,6 +126,13 @@
   <div class="toast" id="toast" role="status"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
+  <script>
+    if (!window.supabase) { /* sign-in service blocked or offline: say so instead of failing quietly */
+      document.getElementById('authMessage').textContent = "Sign-in couldn't load. Check your connection, turn off any ad blocker, and reload.";
+      document.querySelector('#magicLinkForm button').disabled = true;
+      document.getElementById('magicLinkForm').addEventListener('submit', function (e) { e.preventDefault(); });
+    }
+  </script>
   <script src="app.js"></script>
 </body>
 </html>

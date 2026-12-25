@@ -123,12 +123,13 @@
     box.append(make('p', 'ask-said', text), make('i', 'ask-bar'), reply);
     if (r.u) { const a = make('a', 'ask-src', r.quote ? 'From “' + r.l + '”' : r.l); a.href = r.u; if (/^https/.test(r.u)) { a.target = '_blank'; a.rel = 'noopener'; } else a.addEventListener('click', () => finder.close()); box.append(a); }
     results.replaceChildren(box, chips(r.more)); results.scrollTop = 0;
+    if (matchMedia('(pointer:coarse)').matches) { reply.tabIndex = -1; reply.focus({ preventScroll: true }); } else input.focus();
   }
   const openSearch = () => { if (sheet.open) sheet.close(); input.value = ''; last = ''; finder.showModal(); input.focus(); search(); };
   $$('[data-open-search]').forEach(b => b.addEventListener('click', openSearch));
   input.addEventListener('input', search);
   $('#finderForm').addEventListener('submit', e => { if (e.submitter && e.submitter.value === 'close') return; e.preventDefault(); ask(input.value); });
-  addEventListener('keydown', e => { if (e.key === '/' && !finder.open && !sheet.open && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); } });
+  addEventListener('keydown', e => { if (e.key === '/' && !finder.open && !sheet.open && !(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !finder.contains(document.activeElement))) { e.preventDefault(); openSearch(); } });
 
   /* first use of each term in a lesson or note becomes tappable */
   const article = $('article');

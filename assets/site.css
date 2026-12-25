@@ -49,6 +49,7 @@ dialog.finder::backdrop,dialog.termsheet::backdrop{background:rgba(4,5,8,.72)}
 .pour .ask-bar{grid-row:1/span 4;position:relative;margin:4px 0;border-radius:2px;background:linear-gradient(90deg,#f8e2a0,#d9ae52 45%,#9a6f22);transform-origin:bottom;animation:pourbar 2.2s cubic-bezier(.2,.7,.2,1) both}
 .pour .ask-bar::before{content:'';position:absolute;left:5px;top:-12px;bottom:-12px;width:2px;background:inherit;opacity:.75}
 .pour.is-steel .ask-bar{background:linear-gradient(90deg,#7b808b,#4a4e58 45%,#2b2e36);animation:none}
+.pour .ask-reply:focus{outline:0}
 .pour .ask-reply{grid-column:2;margin:0;color:var(--sn-ink);font-size:20px;line-height:1.45;letter-spacing:-.005em}
 .pour .ask-reply span{animation:cool 1.5s linear both;animation-delay:calc(var(--i)*26ms)}
 .pour .ask-src{grid-column:2;justify-self:start;margin-top:12px;width:auto;padding:12px 0;color:var(--sn-aqua);font-size:16px;text-decoration:underline;text-underline-offset:4px}
