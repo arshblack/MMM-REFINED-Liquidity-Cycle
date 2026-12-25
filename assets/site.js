@@ -1,0 +1,132 @@
+/* Shared helpers: search, tap-to-explain terms, lesson progress, hidden quiz answers. */
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* current page in the menus */
+  const here = location.pathname;
+  const section = here.startsWith('/learn') ? 'learn' : here.startsWith('/tools') || here.startsWith('/tracker') ? 'tools' : here.startsWith('/desk') ? 'desk' : here === '/' ? 'home' : '';
+  $$('.tabbar [data-tab]').forEach(a => { if (a.dataset.tab === section) a.setAttribute('aria-current', 'page'); });
+  $$('.sn-links a').forEach(a => { if (a.pathname === here) a.setAttribute('aria-current', 'page'); });
+
+  /* reading progress */
+  const bar = $('.read-progress');
+  if (bar) {
+    const paint = () => { const t = document.documentElement.scrollHeight - innerHeight; bar.style.width = (t > 0 ? Math.min(100, scrollY / t * 100) : 0) + '%'; };
+    addEventListener('scroll', paint, { passive: true }); paint();
+  }
+
+  /* lesson progress: stored only in this browser */
+  const KEY = 'rl-lessons-done';
+  const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+  let done = load();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { /* private mode: progress lasts for this page only */ } };
+  function showProgress() {
+    $$('.lesson-dots [data-lesson]').forEach(i => i.classList.toggle('is-done', done.includes(i.dataset.lesson)));
+    $$('[data-done]').forEach(b => { const on = done.includes(b.dataset.done); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '✓ Done. Tap to undo' : 'Mark lesson as done'; });
+    $$('.start-path').forEach(list => {
+      const items = $$('[data-lesson]', list);
+      const next = items.find(a => !done.includes(a.dataset.lesson));
+      let count = 0;
+      items.forEach((a, i) => {
+        const on = done.includes(a.dataset.lesson); if (on) count++;
+        a.classList.toggle('is-done', on); a.classList.toggle('is-next', count > 0 && a === next);
+        $('.n', a).textContent = on ? '✓' : i + 1;
+        $('.t', a).textContent = on ? 'Done' : a.dataset.minutes + ' min';
+      });
+      $$('[data-meter]').forEach(m => {
+        m.hidden = false; $$('[data-ingot]', m).forEach(i => i.classList.toggle('is-done', done.includes(i.dataset.ingot)));
+        $('[data-count]', m).textContent = count === 0 ? 'Finish a lesson to cast your first gold bar.' : count === items.length ? 'All ' + count + ' bars cast. You finished the path.' : count + ' of ' + items.length + ' lessons done.';
+        $('[data-reset]', m).hidden = count === 0;
+      });
+      $$('[data-continue]').forEach(a => {
+        if (!a.dataset.home) { a.dataset.home = a.getAttribute('href'); a.dataset.label = a.textContent; }
+        if (count === 0) { a.href = a.dataset.home; a.textContent = a.dataset.label; }
+        else if (next) { a.href = next.getAttribute('href'); a.textContent = 'Continue with lesson ' + (items.indexOf(next) + 1); }
+        else { a.href = '/tools/#plan'; a.textContent = 'Write a trade plan'; }
+      });
+    });
+  }
+  $$('[data-done]').forEach(b => b.addEventListener('click', () => { const id = b.dataset.done; done = done.includes(id) ? done.filter(x => x !== id) : [...done, id]; save(); showProgress(); }));
+  $$('[data-reset]').forEach(b => b.addEventListener('click', () => { done = []; save(); showProgress(); }));
+  addEventListener('pageshow', () => { done = load().length ? load() : done; showProgress(); });
+  showProgress();
+
+  /* knowledge checks: let the reader answer before seeing the answer */
+  const check = $$('article > h2, article > .full > h2').find(h => /^knowledge check/i.test(h.textContent.trim()));
+  if (check) {
+    let box = null;
+    for (let n = check.nextElementSibling; n && !/^(H2|HR)$/.test(n.tagName);) {
+      const next = n.nextElementSibling;
+      const isQuestion = n.tagName === 'P' && n.firstElementChild && n.firstElementChild.tagName === 'STRONG' && /^\d+\./.test(n.textContent.trim());
+      if (isQuestion) { box = document.createElement('details'); box.className = 'answer'; const s = document.createElement('summary'); s.textContent = 'Show the answer'; box.append(s); n.after(box); }
+      else if (box) box.append(n);
+      n = next;
+    }
+  }
+
+  /* search + terms share one small index */
+  const finder = $('#finder'), sheet = $('#termSheet');
+  if (!finder || !finder.showModal) return;
+  let index;
+  const getIndex = () => index || (index = fetch(finder.dataset.index).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { index = null; throw e; }));
+  [finder, sheet].forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.value === 'close') { e.preventDefault(); d.close(); } }));
+
+  function openTerm(t) {
+    if (finder.open) finder.close();
+    $('#termTitle').textContent = t.t; $('#termPlain').textContent = t.p; $('#termNot').textContent = t.n;
+    const link = $('#termLink'); link.href = t.u && t.u.split('#')[0] !== here ? t.u : '/learn/glossary/#' + t.id;
+    link.textContent = link.pathname === '/learn/glossary/' ? 'See the glossary' : 'Learn more';
+    sheet.showModal();
+  }
+  const input = $('#finderInput'), results = $('#finderResults');
+  const row = (title, sub, act) => { const el = document.createElement(typeof act === 'string' ? 'a' : 'button'); if (typeof act === 'string') el.href = act; else { el.type = 'button'; el.className = 'hit'; el.addEventListener('click', act); } el.append(title); const s = document.createElement('small'); s.textContent = sub; el.append(s); return el; };
+  const label = text => { const p = document.createElement('p'); p.textContent = text; return p; };
+  async function search() {
+    const q = input.value.trim().toLowerCase();
+    let data; try { data = await getIndex(); } catch (e) { results.replaceChildren(label('Search could not load. Check your connection and try again.')); return; }
+    if (q !== input.value.trim().toLowerCase()) return;
+    if (!q) {
+      const pick = ['/learn/start-here/', '/tools/#position-calculator', '/desk/#event-calendar', '/learn/glossary/'];
+      results.replaceChildren(label('People often look for'), ...pick.map(u => data.pages.find(p => p.u === u)).filter(Boolean).map(p => row(p.t, p.k, p.u))); return;
+    }
+    const words = q.split(/\s+/);
+    const rank = (title, text) => { const t = title.toLowerCase(), all = t + ' ' + text.toLowerCase(); return !words.every(w => all.includes(w)) ? 0 : t.startsWith(q) ? 4 : t.includes(q) ? 3 : words.every(w => t.includes(w)) ? 2 : 1; };
+    const hits = (list, f) => list.map(x => [f(x), x]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+    const terms = hits(data.terms, t => rank(t.t + ' ' + t.m.join(' '), t.p)).slice(0, 5), pages = hits(data.pages, p => rank(p.t, p.x)).slice(0, 8);
+    const out = [];
+    if (terms.length) out.push(label('Words'), ...terms.map(t => row(t.t, t.p, () => openTerm(t))));
+    if (pages.length) out.push(label('Pages and tools'), ...pages.map(p => { const a = row(p.t, p.k, p.u); a.addEventListener('click', () => finder.close()); return a; }));
+    results.replaceChildren(...(out.length ? out : [label('Nothing found for “' + input.value.trim() + '”. Try a shorter word, or ask in the Telegram community.')]));
+  }
+  const openSearch = () => { if (sheet.open) sheet.close(); input.value = ''; finder.showModal(); input.focus(); search(); };
+  $$('[data-open-search]').forEach(b => b.addEventListener('click', openSearch));
+  input.addEventListener('input', search);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const f = $('a,.hit', results); if (f) f.click(); } });
+  addEventListener('keydown', e => { if (e.key === '/' && !finder.open && !sheet.open && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); } });
+
+  /* first use of each term in a lesson or note becomes tappable */
+  const article = $('article');
+  if (article && here !== '/learn/') getIndex().then(data => {
+    const words = data.terms.flatMap(t => t.m.map(m => [m, t])).sort((a, b) => b[0].length - a[0].length);
+    if (!words.length) return;
+    const re = new RegExp('(?<![\\w-])(' + words.map(w => w[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\w-])', 'i');
+    const used = new Set();
+    const skip = 'a,button,summary,h1,h2,h3,table,code,svg,label,figure,.learning-lab,.foundation-lab,.market-lab,.finish,.author-signoff,.article-next,.term';
+    const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
+    const nodes = []; while (walker.nextNode()) if (!walker.currentNode.parentElement.closest(skip) && walker.currentNode.parentElement.closest('p,li')) nodes.push(walker.currentNode);
+    nodes.forEach(first => {
+      let node = first, from = 0;
+      while (node) {
+        const m = re.exec(node.data.slice(from)); if (!m) return;
+        const term = words.find(w => w[0].toLowerCase() === m[1].toLowerCase())[1], at = from + m.index;
+        if (used.has(term.id)) { from = at + m[1].length; continue; }
+        used.add(term.id);
+        const hit = node.splitText(at), rest = hit.splitText(m[1].length), b = document.createElement('button');
+        b.type = 'button'; b.className = 'term'; b.textContent = hit.data; b.setAttribute('aria-haspopup', 'dialog'); b.addEventListener('click', () => openTerm(term));
+        hit.replaceWith(b); node = rest; from = 0;
+      }
+    });
+  }).catch(() => { /* lessons read fine without the helper */ });
+})();

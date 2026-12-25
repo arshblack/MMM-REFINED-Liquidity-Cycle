@@ -108,6 +108,8 @@ In 2026 those periods are:
 | Normal | 29 March – 25 October | 5 hours |
 | Autumn misalignment | 25 October – 1 November | 4 hours |
 
+In 2027 the four-hour periods are **14 March – 28 March** and **31 October – 7 November**.
+
 Roughly four weeks a year, the relationship between the two sessions is an hour different from the other forty-eight — and any window you hardcoded in clock time is pointing at the wrong hour for the whole of it.
 
 There is a second consequence, easy to miss. Because London's window is defined in London local time and gold's most-watched US data releases are defined in New York local time, the *distance between them* changes across those transitions. The overlap does not simply shift; its internal structure changes. If your session filter is expressed in UTC, London's window moves against it twice a year. If it is expressed in London time, New York's releases move against it instead. There is no clock in which everything stays still.

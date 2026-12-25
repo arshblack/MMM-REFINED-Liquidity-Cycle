@@ -1,39 +1,44 @@
 ---
 permalink: /learn/
 title: "Learn"
+description: "Six free beginner lessons on reading gold, in order, plus the full lesson roadmap."
 content_id: RL-LEARN-HOME
 status: public
 last_reviewed: 2026-09-04
 ---
 
-# Choose your next useful step
+# Six lessons. One hour.
 
-You do not need to understand the whole system at once. Start with one practical guide, then choose the next lesson.
-
-## Start Here
-
-Begin with the [mechanics guide]({{ '/learn/start-here/' | relative_url }}): prices, lot size, stops and a risk estimate using your broker's numbers. Then follow [the five-step beginner journey]({{ '/#start' | relative_url }}) through structure, liquidity and session timing. The longer Foundations series is planned; this first step is available today.
-
-For your next practice session: [try the three-round price and pip lab]({{ '/learn/start-here/#pip-lab' | relative_url }}), [estimate position size]({{ '/learn/start-here/#position-calculator' | relative_url }}), [check scheduled events]({{ '/#event-calendar' | relative_url }}), then write a [pre-trade journal]({{ '/learn/tracks/master-the-mind/pre-trade-journal/' | relative_url }}). The mechanics guide includes a bridge from gold to currency pairs.
-
-<div class="notice">TradingView marks research context. A public trade exists only after the MT5 EA confirms execution. Manual trades are kept outside the EA record.</div>
+<div class="meter" data-meter hidden><div class="ingots" aria-hidden="true">{% for s in site.data.journey %}<i data-ingot="{{ s.id }}"></i>{% endfor %}</div><p><span data-count></span><button type="button" data-reset hidden>Start over</button></p></div>
 
 <span id="public-preview-route"></span>
-Read structure, understand what a sweep does not prove, study its failure states, then explore timing and the pre-trade journal. [Open the Visual Labs]({{ '/#visual-labs' | relative_url }}) to see each idea change on a diagram.
 
-## The Four Tracks
+{% include lesson-path.html %}
 
-The complete method contains four tracks: **Read Structure → Hunt Liquidity → Time the Killzone → Master the Mind**. Five lessons are Available now; seventeen are Planned. Full track planned for The Matrix member beta. [Explore the Three Pillars]({{ '/#methodology' | relative_url }}).
+## Just play {#visual-labs}
+
+<div class="lesson-list">
+<a href="{{ '/learn/tracks/read-structure/h1-bias-before-m15/#labC' | relative_url }}">The same candles, two conclusions</a>
+<a href="{{ '/learn/tracks/hunt-liquidity/what-a-sweep-does-not-prove/#labB' | relative_url }}">What a sweep does not prove</a>
+<a href="{{ '/learn/tracks/hunt-liquidity/sweep-that-isnt/#labA' | relative_url }}">Three ways a sweep fails</a>
+<a href="{{ '/learn/tracks/time-the-killzone/when-london-matters/#labD' | relative_url }}">London and New York clocks</a>
+<a href="{{ '/learn/tracks/master-the-mind/pre-trade-journal/#labE' | relative_url }}">The pre-trade journal</a>
+<a href="{{ '/desk/#labF' | relative_url }}">How research becomes a public record</a>
+</div>
+
+## Coming next {#tracks}
+
+Full track planned for The Matrix member beta.
 
 <div class="learn-grid">
-  <a class="learn-card" href="{{ '/learn/tracks/read-structure/' | relative_url }}"><small>Track 01 · 1 Available now / 6</small><strong>Read Structure</strong><p>Direction, invalidation, and H1 context before M15 execution.</p></a>
-  <a class="learn-card" href="{{ '/learn/tracks/hunt-liquidity/' | relative_url }}"><small>Track 02 · 2 Available now / 5</small><strong>Hunt Liquidity</strong><p>Resting orders, sweeps, follow-through, and failed interpretations.</p></a>
-  <a class="learn-card" href="{{ '/learn/tracks/time-the-killzone/' | relative_url }}"><small>Track 03 · 1 Available now / 4</small><strong>Time the Killzone</strong><p>London, New York, news timing, and clock discipline.</p></a>
-  <a class="learn-card" href="{{ '/learn/tracks/master-the-mind/' | relative_url }}"><small>Track 04 · 1 Available now / 7</small><strong>Master the Mind</strong><p>Rules, risk, journaling, and honest review.</p></a>
+  <a class="learn-card" href="{{ '/learn/tracks/read-structure/' | relative_url }}"><small>1 of 6 available now</small><strong>Read Structure</strong></a>
+  <a class="learn-card" href="{{ '/learn/tracks/hunt-liquidity/' | relative_url }}"><small>2 of 5 available now</small><strong>Hunt Liquidity</strong></a>
+  <a class="learn-card" href="{{ '/learn/tracks/time-the-killzone/' | relative_url }}"><small>1 of 4 available now</small><strong>Time the Killzone</strong></a>
+  <a class="learn-card" href="{{ '/learn/tracks/master-the-mind/' | relative_url }}"><small>1 of 7 available now</small><strong>Master the Mind</strong></a>
 </div>
 
 <details class="curriculum-disclosure" id="full-22-lesson-map">
-<summary>View the full 22-lesson roadmap and status</summary>
+<summary>See all 22 planned lessons</summary>
 <div class="full-map">
   <div class="map-track"><h3>Track 01 · Read Structure</h3><div class="map-grid">
     <span class="num">01</span><span>What Market Structure Actually Tells You</span><span class="state beta">Planned</span>
@@ -67,5 +72,3 @@ The complete method contains four tracks: **Read Structure → Hunt Liquidity �
   </div></div>
 </div>
 </details>
-
-The roadmap is a publication plan, not a promise that every lesson is already available. Public pages are marked **Available now**; unpublished lessons are **Planned**. Full track planned for The Matrix member beta.

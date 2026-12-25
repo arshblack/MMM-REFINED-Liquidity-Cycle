@@ -8,7 +8,7 @@ const base = process.env.SITE_URL || 'http://127.0.0.1:4173';
   try {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await page.goto(base + '/');
-    assert.ok(await page.evaluate(() => document.querySelector('#start-title').getBoundingClientRect().top < innerHeight), 'beginner section should be visible below hero');
+    assert.ok(await page.evaluate(() => document.querySelector('.hcta a').getBoundingClientRect().bottom < innerHeight - 64), 'first-lesson button should be visible above the tab bar');
     await page.locator('.hcta a').first().click();
     assert.match(page.url(), /\/learn\/start-here\//);
     await page.goto(base + '/start/');
@@ -16,7 +16,7 @@ const base = process.env.SITE_URL || 'http://127.0.0.1:4173';
 
     const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await desktop.goto(base + '/');
-    assert.ok(await desktop.evaluate(() => document.querySelector('#start-title').getBoundingClientRect().top < innerHeight), 'desktop should hint at the beginner section');
+    assert.ok(await desktop.evaluate(() => document.querySelector('.hcta a').getBoundingClientRect().bottom < innerHeight), 'desktop shows the first-lesson button without scrolling');
     await desktop.close();
 
     for (const route of ['/learn/start-here/', '/gold-notes/gold-pips-points/']) {

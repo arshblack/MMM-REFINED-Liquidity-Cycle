@@ -7,6 +7,10 @@ permalink: /sitemap.xml
   <url><loc>{{ '/' | absolute_url }}</loc></url>
   <url><loc>{{ '/learn/' | absolute_url }}</loc></url>
   <url><loc>{{ '/learn/start-here/' | absolute_url }}</loc></url>
+  <url><loc>{{ '/learn/glossary/' | absolute_url }}</loc></url>
+  <url><loc>{{ '/tools/' | absolute_url }}</loc></url>
+  <url><loc>{{ '/desk/' | absolute_url }}</loc></url>
+  <url><loc>{{ '/method/' | absolute_url }}</loc></url>
   <url><loc>{{ '/gold-notes/' | absolute_url }}</loc></url>
   <url><loc>{{ '/gold-notes/what-is-xauusd/' | absolute_url }}</loc><lastmod>2026-08-30</lastmod></url>
   <url><loc>{{ '/gold-notes/gold-pips-points/' | absolute_url }}</loc><lastmod>2026-08-30</lastmod></url>

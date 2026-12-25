@@ -1,0 +1,1 @@
+<ol class="start-path">{% for s in site.data.journey %}<li><a href="{{ s.url | relative_url }}" data-lesson="{{ s.id }}" data-minutes="{{ s.minutes }}"><span class="n">{{ forloop.index }}</span><span><strong>{{ s.title }}</strong></span><span class="t">{{ s.minutes }} min</span></a></li>{% endfor %}</ol>

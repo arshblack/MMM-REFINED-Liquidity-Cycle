@@ -1,0 +1,61 @@
+# The beginner route, in order. Homepage, Learn, lesson pages and search all read this list.
+- id: RL-FND-START
+  title: Learn the basics
+  lesson: "Gold Trading Mechanics"
+  url: /learn/start-here/
+  minutes: 12
+  about: What a price, a pip and a lot are, and how much a trade can lose.
+  plain:
+    - XAUUSD is the price of one ounce of gold in US dollars.
+    - Lot size alone does not tell you your risk. Lot size and the distance to your stop do.
+    - Check your own broker's numbers in MT5 before you calculate anything.
+- id: RL-STR-06
+  title: "Find the direction"
+  lesson: "H1 Bias Before M15 Execution"
+  url: /learn/tracks/read-structure/h1-bias-before-m15/
+  minutes: 9
+  about: Which way the one-hour chart is moving, and what would prove you wrong.
+  plain:
+    - Look at the one-hour chart (H1) first and write down which way it has been moving.
+    - Beside it, write the level that would prove you wrong. Without that level, it is only an opinion.
+    - Then open the 15-minute chart (M15). It helps with timing. It does not set the direction.
+- id: RL-LIQ-04
+  title: "What charts can't tell you"
+  lesson: "What a Sweep Does Not Prove"
+  url: /learn/tracks/hunt-liquidity/what-a-sweep-does-not-prove/
+  minutes: 8
+  about: What a liquidity sweep is, and the stories people add to it.
+  plain:
+    - A sweep is price reaching past an obvious level, closing back inside it, then moving away.
+    - The chart shows that it happened. It cannot show who traded or why.
+    - Size a position for what you know, not for how convincing the story sounds.
+- id: RL-LIQ-03
+  title: "Spot the fake"
+  lesson: "The Sweep That Isn't"
+  url: /learn/tracks/hunt-liquidity/sweep-that-isnt/
+  minutes: 9
+  about: Three checks to run in order, and what each failure means.
+  plain:
+    - "Ask three things in order: did price pass the level, did the candle close back inside, and did price then move away?"
+    - A close beyond the level is a breakout, not a sweep.
+    - If nothing follows, the setup has expired. That is a correct result, not a loss.
+- id: RL-KZN-02
+  title: Check the clock
+  lesson: "When the London Window Matters"
+  url: /learn/tracks/time-the-killzone/when-london-matters/
+  minutes: 10
+  about: Why the hour matters, and why clock changes catch people out.
+  plain:
+    - Gold trades almost around the clock, but activity is usually higher when London and New York are at their desks.
+    - Clocks change on different dates in the UK and the US, so a fixed time filter is wrong for some weeks each year.
+    - A busy hour does not turn a weak setup into a good one.
+- id: RL-MND-06
+  title: "Write the plan"
+  lesson: "The Journal Entry You Write Before the Trade"
+  url: /learn/tracks/master-the-mind/pre-trade-journal/
+  minutes: 9
+  about: Six lines to write down before any position exists.
+  plain:
+    - Write the setup, the reason and what would prove it wrong before you open a trade.
+    - If you cannot say what would prove it wrong, the setup is not ready.
+    - Afterwards, compare what you wrote with what you did.

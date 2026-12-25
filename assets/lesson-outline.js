@@ -15,12 +15,35 @@
     list.append(item);
   });
   const firstLab = document.querySelector('article > .foundation-lab, article > .market-lab, article > .learning-lab');
-  if (firstLab && firstLab.compareDocumentPosition(headings[0]) & Node.DOCUMENT_POSITION_FOLLOWING) {
+  if (firstLab && !document.querySelector('article > .quick') && firstLab.compareDocumentPosition(headings[0]) & Node.DOCUMENT_POSITION_FOLLOWING) {
     firstLab.after(outline);
   } else {
     const title = document.querySelector('article > h1');
-    if (title) title.after(outline);
+    const quick = document.querySelector('article > .quick');
+    if (quick) quick.after(outline);
+    else if (title) title.after(outline);
   }
   outline.hidden = false;
-  outline.open = window.matchMedia('(min-width: 761px)').matches;
+  outline.open = false;
+
+  /* Compact lesson: diagram, one thing to try, questions. The full text folds into one drawer. */
+  const article = document.querySelector('article[data-compact]');
+  if (!article) return;
+  const quick = article.querySelector(':scope > .quick'), finish = article.querySelector(':scope > .finish');
+  if (!quick || !finish) return;
+  const body = [];
+  for (let n = quick.nextElementSibling; n && n !== finish; n = n.nextElementSibling) body.push(n);
+  const front = [
+    ...body.filter(n => n.matches('.lesson-visual')),
+    ...(body.some(n => n.matches('.foundation-lab')) ? body.filter(n => n.matches('.foundation-lab')) : body.filter(n => /^lab[A-F]$/.test(n.id)).slice(0, 1))
+  ];
+  const part = name => { const h = body.findIndex(n => n.tagName === 'H2' && name.test(n.textContent.trim())); if (h < 0) return []; const out = [body[h]]; for (let i = h + 1; i < body.length && body[i].tagName !== 'H2'; i++) if (body[i].tagName !== 'HR') out.push(body[i]); return out; };
+  const after = [...part(/^knowledge check/i), ...part(/^risk note/i)];
+  const full = document.createElement('details'); full.className = 'full'; full.id = 'full-lesson';
+  const bar = document.createElement('summary'), mins = document.createElement('small'); bar.append('Read the full lesson'); mins.textContent = article.dataset.minutes + ' min'; bar.append(mins); full.append(bar);
+  body.filter(n => !front.includes(n) && !after.includes(n)).forEach(n => full.append(n));
+  finish.before(...front, full, ...after);
+  const reveal = () => { const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && full.contains(t)) { full.open = true; t.scrollIntoView(); } };
+  addEventListener('hashchange', reveal); reveal();
+  outline.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(reveal); });
 })();

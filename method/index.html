@@ -1,0 +1,57 @@
+---
+layout: page
+permalink: /method/
+title: How the Method Works
+description: "The three parts of the Refined Liquidity method, the pattern it studies, and the software being tested on it."
+styles: [research]
+scripts: [method]
+---
+<header class="pagehead"><h1>Three questions</h1><p>We ask them every time. None of them predicts the next move.</p></header>
+<section id="methodology"><div class="w"><div class="trio">
+  <button type="button" class="pillar" onclick="openPillar('structure')" aria-haspopup="dialog"><b>Structure</b><span>Which way?</span></button>
+  <button type="button" class="pillar" onclick="openPillar('liquidity')" aria-haspopup="dialog"><b>Liquidity</b><span>Which levels?</span></button>
+  <button type="button" class="pillar" onclick="openPillar('timing')" aria-haspopup="dialog"><b>Timing</b><span>What time?</span></button>
+</div></div></section>
+<section id="cycle">
+  <div class="w">
+    <div class="cycle-wrap">
+      <div class="stage" id="stage">
+        <canvas id="matrix"></canvas>
+        <svg class="ring-svg" id="ringSvg" viewBox="-50 0 540 440" aria-label="The Liquidity Cycle">
+          <defs>
+            <radialGradient id="coreGrad" cx="40%" cy="35%"><stop offset="0%" stop-color="#2c2616"/><stop offset="75%" stop-color="#0b0d13"/></radialGradient>
+            <linearGradient id="progGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E9C97A"/><stop offset="100%" stop-color="#3FE0C5"/></linearGradient>
+          </defs>
+          <!-- track ring -->
+          <circle class="ctrack" cx="220" cy="220" r="150"/>
+          <circle class="cprogress" id="cProgress" cx="220" cy="220" r="150" transform="rotate(-90 220 220)"/>
+          <!-- flowing comet pulse -->
+          <circle class="cflow" id="cFlow" cx="220" cy="220" r="150" transform="rotate(-90 220 220)"/>
+          <!-- inner dashed ring -->
+          <circle cx="220" cy="220" r="92" fill="none" stroke="rgba(63,224,197,.14)" stroke-dasharray="4 6"/>
+          <!-- core -->
+          <circle class="ccore-bg" cx="220" cy="220" r="58"/>
+          <text class="ccore-num" id="coreNum" x="220" y="214">01</text>
+          <text class="ccore-lbl" x="220" y="242">XAUUSD · GOLD</text>
+          <!-- nodes injected by JS -->
+          <g id="cNodes"></g>
+        </svg>
+        <div class="hint"><i></i> Tap a phase to explore</div>
+      </div>
+      <div class="cyc-info">
+        <h2 class="h2">The pattern we study</h2>
+        <div class="cyc-step rv" id="cStep" style="margin-top:18px">Phase 01 / 05</div>
+        <h3 class="rv" id="cTitle">Accumulation</h3>
+        <div class="ph-sub rv" id="cSub">Range-building before expansion</div>
+        <p class="rv" id="cBody">Price coils in a tight range. Tick activity can build while attention fades. This is where the next setup starts to form, but the chart alone cannot tell you who is building it.</p>
+        <div class="cyc-nav rv" id="cNav"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="automation"><div class="w">
+  <h2 class="h2">And a robot we're testing</h2>
+  <p class="lead">The MMM EA runs these rules in MetaTrader 5. It's a forward test, in public. How it weighs things stays private, and a test is not a promise.</p>
+  <p style="margin-top:26px"><a class="b" href="https://github.com/arshblack/MMM-REFINED-Liquidity-Cycle" target="_blank" rel="noopener">See the project on GitHub</a></p>
+</div></section>
+<div class="modal" id="pillarModal" role="dialog" aria-modal="true" aria-label="Methodology detail"><div class="modal-card"><button class="modal-x" type="button" aria-label="Close methodology detail" onclick="closeM('pillarModal')">×</button><div id="pillarBody"></div></div></div>

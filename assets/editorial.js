@@ -1,13 +1,4 @@
 (() => {
-  const progress = document.querySelector('.read-progress');
-  const updateProgress = () => {
-    if (!progress) return;
-    const total = document.documentElement.scrollHeight - innerHeight;
-    progress.style.width = `${total > 0 ? Math.min(100, scrollY / total * 100) : 0}%`;
-  };
-  addEventListener('scroll', updateProgress, { passive: true });
-  updateProgress();
-
   document.querySelectorAll('[data-quote-shift]').forEach(button => {
     button.addEventListener('click', () => {
       const shift = Number(button.dataset.quoteShift);

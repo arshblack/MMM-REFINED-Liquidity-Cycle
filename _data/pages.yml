@@ -1,0 +1,15 @@
+# Extra destinations for search. Lessons and glossary terms are added automatically.
+- {title: Position size calculator, url: "/tools/#position-calculator", kind: Tool, text: "lot size risk calculator how much can I lose gold forex currency"}
+- {title: Trade plan builder, url: "/tools/#plan", kind: Tool, text: "journal checklist invalidation write plan before trade"}
+- {title: Pip and price practice game, url: "/learn/start-here/#pip-lab", kind: Tool, text: "pip quiz practice lot size game"}
+- {title: Economic calendar, url: "/desk/#event-calendar", kind: Tool, text: "news events CPI FOMC NFP today calendar release"}
+- {title: Gold chart (Gold Desk), url: "/desk/", kind: Page, text: "live chart XAUUSD TradingView gold desk"}
+- {title: 30-day discipline tracker, url: "/tracker/", kind: Tool, text: "habit journal tracker 30 day challenge"}
+- {title: How the method works, url: "/method/", kind: Page, text: "structure liquidity timing pillars signature pattern cycle accumulation manipulation EA robot automation"}
+- {title: All lessons and tracks, url: "/learn/", kind: Page, text: "learn curriculum roadmap course"}
+- {title: Glossary, url: "/learn/glossary/", kind: Page, text: "words terms dictionary definitions meaning"}
+- {title: What Is XAUUSD?, url: "/gold-notes/what-is-xauusd/", kind: Gold Note, text: "symbol quote gold ticker"}
+- {title: "Gold Pips, Points, and Dollars", url: "/gold-notes/gold-pips-points/", kind: Gold Note, text: "pip value point calculator"}
+- {title: What Moves Gold?, url: "/gold-notes/what-moves-gold/", kind: Gold Note, text: "dollar yields inflation news drivers"}
+- {title: Join the Matrix community, url: "/#community", kind: Page, text: "telegram group signals free beta"}
+- {title: About Arshly Phiri, url: "/#founder", kind: Page, text: "founder author who"}

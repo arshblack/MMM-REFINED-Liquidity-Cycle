@@ -1,0 +1,26 @@
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-col"><strong>Learn</strong><a href="{{ '/learn/start-here/' | relative_url }}">Start Here</a><a href="{{ '/learn/' | relative_url }}">All lessons</a><a href="{{ '/learn/glossary/' | relative_url }}">Glossary</a><a href="{{ '/gold-notes/' | relative_url }}">Gold Notes</a></div>
+    <div class="sf-col"><strong>Use</strong><a href="{{ '/tools/' | relative_url }}">Tools</a><a href="{{ '/desk/' | relative_url }}">Gold Desk</a><a href="{{ '/desk/#event-calendar' | relative_url }}">Event calendar</a><a href="{{ '/tracker/' | relative_url }}">30-day tracker</a></div>
+    <div class="sf-col"><strong>About</strong><a href="{{ '/method/' | relative_url }}">How the method works</a><a href="{{ '/#founder' | relative_url }}">Arshly Phiri</a><a href="https://github.com/arshblack/MMM-REFINED-Liquidity-Cycle" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="sf-col"><strong>Follow</strong><a href="https://t.me/+C0YWOPmOFu02YmVk" target="_blank" rel="noopener">Telegram</a><a href="https://www.instagram.com/refinedliquidity/" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+  <p class="sf-disc" id="disclaimer">Refined Liquidity provides education and may share EA-confirmed execution updates in its community. Those updates are not personalized trading instructions or a guarantee of profit. Trading XAUUSD and leveraged FX carries significant risk of capital loss. Past or simulated performance does not indicate future results. © 2026 Refined Liquidity.</p>
+</footer>
+<div class="tabbar" role="navigation" aria-label="Quick navigation">
+  <a href="{{ '/' | relative_url }}" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+  <a href="{{ '/learn/' | relative_url }}" data-tab="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zm0 0v14"/></svg>Learn</a>
+  <a href="{{ '/tools/' | relative_url }}" data-tab="tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 12h2m4 0h2m-8 5h2m4 0h2"/></svg>Tools</a>
+  <a href="{{ '/desk/' | relative_url }}" data-tab="desk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v4m0 8v4M4.5 7h5v8h-5zM17 5v3m0 7v5M14.5 8h5v7h-5z"/></svg>Desk</a>
+  <button class="needs-js" type="button" data-open-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Search</button>
+</div>
+<dialog class="finder" id="finder" aria-label="Search" data-index="{{ '/search.json' | relative_url }}">
+  <form method="dialog" class="finder-bar"><input id="finderInput" type="search" placeholder="Search lessons, tools and words" aria-label="Search lessons, tools and words" autocomplete="off" enterkeyhint="search"><button value="close">Close</button></form>
+  <div class="finder-results" id="finderResults" aria-live="polite"></div>
+</dialog>
+<dialog class="termsheet" id="termSheet" aria-labelledby="termTitle">
+  <h2 id="termTitle"></h2><p id="termPlain"></p><p class="term-not"><b>It does not mean:</b> <span id="termNot"></span></p>
+  <form method="dialog"><a id="termLink" href="{{ '/learn/glossary/' | relative_url }}">Read more</a><button value="close">Got it</button></form>
+</dialog>
+<script src="{{ '/assets/site-nav.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ page.title }}{% unless page.full_title %} | Refined Liquidity{% endunless %}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description | default: site.description }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/assets/share.jpg' | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preload" href="{{ '/assets/fonts/archivo.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+{% for s in page.styles %}{% unless s == "home" %}<link rel="stylesheet" href="{{ '/assets/' | append: s | append: '.css' | relative_url }}">
+{% endunless %}{% endfor %}<link rel="stylesheet" href="{{ '/assets/page.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% if page.body_class == "home" %}<link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
+{% include site-head.html %}
+</head>
+<body class="pg{% if page.body_class %} {{ page.body_class }}{% endif %}">
+{% include site-nav.html %}
+<main id="content">
+{{ content }}
+</main>
+{% include site-footer.html %}
+{% for s in page.scripts %}<script src="{{ '/assets/' | append: s | append: '.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{% endfor %}</body>
+</html>

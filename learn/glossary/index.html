@@ -1,0 +1,16 @@
+---
+layout: page
+permalink: /learn/glossary/
+title: Glossary
+description: "Gold and forex trading terms in plain English, with what each one does not mean."
+scripts: [tools]
+---
+<header class="pagehead"><h1>Glossary</h1><p>What it means. What it doesn't.</p></header>
+<div class="gl">
+  <div class="gl-find needs-js"><input id="glossaryFind" type="search" placeholder="Find a word" aria-label="Find a word" autocomplete="off"></div>
+  <p class="note" id="glossaryNone" hidden>No match. Try a shorter word.</p>
+  {% assign groups = "Basics,Reading a chart,Liquidity,Timing,Planning a trade" | split: "," %}{% for group in groups %}
+  <section style="padding:0"><h2>{{ group }}</h2><dl>{% for g in site.data.glossary %}{% if g.group == group %}
+    <div id="{{ g.id }}"><dt>{{ g.term }}</dt><dd>{{ g.plain }}</dd><dd class="not"><b>It does not mean:</b> {{ g.not }}</dd>{% if g.url %}<dd><a href="{{ g.url | relative_url }}">Learn more<span style="position:absolute;clip-path:inset(50%)"> about {{ g.term }}</span></a></dd>{% endif %}</div>{% endif %}{% endfor %}
+  </dl></section>{% endfor %}
+</div>

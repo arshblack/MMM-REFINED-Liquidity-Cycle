@@ -1,0 +1,188 @@
+# Plain-language definitions. Shown on /learn/glossary/, in search, and when a reader taps a term in a lesson.
+# match: words that become tappable in lessons (first use only). Keep them specific.
+- term: XAUUSD
+  id: xauusd
+  group: Basics
+  match: [XAUUSD]
+  plain: The price of one troy ounce of gold in US dollars. XAU is gold, USD is the dollar.
+  not: The same product at every broker. Names, contract sizes and spreads can differ.
+  url: /gold-notes/what-is-xauusd/
+- term: Pip
+  id: pip
+  group: Basics
+  match: [pip, pips]
+  plain: A small unit for describing how far a price moved.
+  not: A fixed amount for gold. Some traders mean 0.01 and others mean 0.10, so ask for the price distance.
+  url: /gold-notes/gold-pips-points/
+- term: Lot
+  id: lot
+  group: Basics
+  match: [lot size, lots]
+  plain: The size of a position. A bigger lot gains or loses more money for the same price move.
+  not: Your risk. Risk also depends on how far away your stop is.
+  url: /learn/start-here/
+- term: Stop loss
+  id: stop-loss
+  group: Basics
+  match: [stop loss, stop-loss]
+  plain: An order at your broker that closes the trade if price reaches a level you chose.
+  not: A guaranteed exit price. In fast markets the trade can close at a worse price.
+  url: /learn/start-here/
+- term: Spread
+  id: spread
+  group: Basics
+  match: [spread, spreads]
+  plain: The gap between the price you can buy at and the price you can sell at. It is a cost of trading.
+  not: Constant. It can widen around news and quiet hours.
+- term: R (planned risk)
+  id: r
+  group: Basics
+  match: []
+  plain: The amount you planned to risk on a trade. A 2R target is twice the distance from entry to stop.
+  not: A result. It describes the plan, not the outcome.
+  url: /learn/start-here/
+- term: H1 and M15
+  id: timeframes
+  group: Basics
+  match: [H1, M15]
+  plain: Chart timeframes. On H1 each candle covers one hour. On M15 each candle covers 15 minutes.
+  not: Different markets. They show the same prices grouped differently.
+  url: /learn/tracks/read-structure/h1-bias-before-m15/
+- term: Expert Advisor (EA)
+  id: ea
+  group: Basics
+  match: [Expert Advisor]
+  plain: A program that places and manages trades in MetaTrader 5 by following written rules.
+  not: A guarantee of profit. Rules can lose money too.
+  url: /method/#automation
+- term: Bias
+  id: bias
+  group: Reading a chart
+  match: [bias]
+  plain: A written statement of the direction the chart supports now, plus the level where that stops being true.
+  not: A prediction. Without the second half, it is only an opinion.
+  url: /learn/tracks/read-structure/h1-bias-before-m15/
+- term: Swing high / swing low
+  id: swing
+  group: Reading a chart
+  match: [swing high, swing low, swing highs, swing lows]
+  plain: A local peak or dip in price, marked with a rule you apply the same way every time.
+  not: Meaningful alone. Its value comes from marking it consistently.
+- term: Break of structure (BOS)
+  id: bos
+  group: Reading a chart
+  match: [break of structure, BOS]
+  plain: Price closing past an earlier swing point in the direction of the trend.
+  not: Proof the trend will continue. It confirms something that already happened.
+- term: Change of character (CHoCH)
+  id: choch
+  group: Reading a chart
+  match: [change of character, CHoCH]
+  plain: The first interruption in a trend, such as a lower high in an uptrend.
+  not: A reversal signal. The old trend often continues afterwards.
+- term: Displacement
+  id: displacement
+  group: Reading a chart
+  match: [displacement]
+  plain: A move that is large and fast compared with what the same chart was doing before.
+  not: A fixed size. The same move can be unusual in a quiet hour and ordinary during news.
+- term: Order block
+  id: order-block
+  group: Reading a chart
+  match: [order block, order blocks]
+  plain: The candle just before a large, fast move, marked as an area to watch.
+  not: Proof of where institutions traded. A price chart cannot show that.
+- term: Fair value gap (FVG)
+  id: fvg
+  group: Reading a chart
+  match: [fair value gap, fair value gaps, FVG]
+  plain: A three-candle pattern where the first and third candles do not overlap, leaving a gap between them.
+  not: A gap price must fill. Some never fill.
+- term: Mitigation
+  id: mitigation
+  group: Reading a chart
+  match: [mitigation]
+  plain: Price coming back into an area you marked earlier and trading through some or all of it.
+  not: A sign that price will react there.
+- term: Equal highs / equal lows (EQH, EQL)
+  id: equal-highs
+  group: Liquidity
+  match: [EQH1, equal highs, equal lows]
+  plain: Two or more highs, or lows, at almost the same price. Together they form an obvious level.
+  not: A magnet. Price is not obliged to come back.
+- term: Liquidity pool
+  id: liquidity-pool
+  group: Liquidity
+  match: [liquidity pool, resting orders]
+  plain: An area where many stop and limit orders are probably waiting, usually around an obvious level.
+  not: A confirmed location of orders. Your chart does not show the order book.
+- term: Sweep
+  id: sweep
+  group: Liquidity
+  match: [sweep, sweeps]
+  plain: Price reaches past an obvious level, closes back inside it, then moves away.
+  not: Evidence that anyone did it on purpose, or that price must reverse.
+  url: /learn/tracks/hunt-liquidity/what-a-sweep-does-not-prove/
+- term: Follow-through
+  id: follow-through
+  group: Liquidity
+  match: [follow-through]
+  plain: The move away from the level after a sweep. It is the third check, and it can be missing.
+  not: Automatic. Without it, the setup expires.
+  url: /learn/tracks/hunt-liquidity/sweep-that-isnt/
+- term: Session
+  id: session
+  group: Timing
+  match: [session]
+  plain: The hours when traders in one region are usually active, such as London or New York.
+  not: Opening hours for gold, which trades almost around the clock on weekdays.
+  url: /learn/tracks/time-the-killzone/when-london-matters/
+- term: Killzone
+  id: killzone
+  group: Timing
+  match: [killzone]
+  plain: A time window when more people are usually trading gold, such as the London and New York overlap.
+  not: A window where setups work better. It removes quiet hours; it does not improve a setup.
+  url: /learn/tracks/time-the-killzone/when-london-matters/
+- term: Tick volume
+  id: tick-volume
+  group: Timing
+  match: [tick volume]
+  plain: How many times the price updated in a period. This is the volume figure on most spot-gold charts.
+  not: The amount of gold traded.
+  url: /learn/tracks/time-the-killzone/when-london-matters/
+- term: Invalidation
+  id: invalidation
+  group: Planning a trade
+  match: [invalidation]
+  plain: The price or condition that would prove your idea wrong. You write it down before entering.
+  not: Always the same as your stop. One is about the idea, the other is an order at the broker.
+  url: /learn/tracks/master-the-mind/pre-trade-journal/
+- term: Setup expiry
+  id: expiry
+  group: Planning a trade
+  match: [setup expiry, expired]
+  plain: The conditions appeared but the expected move did not follow, so you drop the idea.
+  not: A loss or a missed trade. Record it as a normal result.
+  url: /learn/tracks/hunt-liquidity/sweep-that-isnt/
+- term: Break-even
+  id: break-even
+  group: Planning a trade
+  match: [break-even]
+  plain: Moving the stop to the entry price.
+  not: Risk-free. Costs and slippage can still leave a small loss.
+  url: /desk/#labF
+- term: Partial close
+  id: partial-close
+  group: Planning a trade
+  match: [partial close]
+  plain: Closing part of a position and leaving the rest open.
+  not: A rule for when to do it. That depends on the plan.
+  url: /desk/#labF
+- term: Research and execution
+  id: research-execution
+  group: Planning a trade
+  match: []
+  plain: A setup marked on a chart is research. It joins the public record only when the MT5 EA confirms a trade.
+  not: The same thing. Research ideas are not evidence of results.
+  url: /desk/#labF

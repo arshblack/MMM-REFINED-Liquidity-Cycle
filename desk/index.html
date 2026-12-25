@@ -1,0 +1,97 @@
+---
+layout: page
+permalink: /desk/
+title: Gold Desk
+description: "A gold chart, a news calendar and a plain guide to reading both. Research view, not live account results."
+styles: [research, learning-labs, event-calendar]
+scripts: [event-calendar, learning-labs]
+---
+<section id="gold-desk">
+  <div class="w">
+    <div class="desk-top"><h1>Gold Desk</h1><p>The chart can be live or delayed, depending on your data. It doesn't show our EA or account results.</p></div>
+    <div class="desk-grid">
+      <div class="market-tool">
+        <div class="tool-head">
+          <div class="tool-title"><b>XAUUSD</b> · 15-minute chart</div>
+          <div class="tool-feed">Line = moving average (EMA)</div>
+        </div>
+        <div class="tv-shell">
+          <div class="tradingview-widget-container">
+            <div class="tradingview-widget-container__widget"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+            {
+              "autosize": true,
+              "symbol": "OANDA:XAUUSD",
+              "interval": "15",
+              "timezone": "Europe/Warsaw",
+              "theme": "dark",
+              "style": "1",
+              "locale": "en",
+              "backgroundColor": "#070708",
+              "gridColor": "rgba(255,255,255,0.05)",
+              "hide_top_toolbar": false,
+              "hide_side_toolbar": true,
+              "hide_legend": false,
+              "hide_volume": true,
+              "allow_symbol_change": false,
+              "save_image": false,
+              "calendar": false,
+              "details": false,
+              "hotlist": false,
+              "withdateranges": true,
+              "studies": [
+                "MAExp@tv-basicstudies"
+              ]
+            }
+            </script>
+          </div>
+        </div>
+      </div>
+      <aside class="desk-panel" aria-label="How to use the Gold Desk">
+        <div class="desk-panel-top">
+                    <h3>Before you read the chart</h3>
+        </div>
+        <div class="desk-guide">
+          <a href="/learn/tracks/read-structure/h1-bias-before-m15/"><span class="step">01</span><span><strong>Read the structure</strong></span><span class="arrow" aria-hidden="true">→</span></a>
+          <a href="#event-calendar"><span class="step">02</span><span><strong>Check scheduled events</strong></span><span class="arrow" aria-hidden="true">→</span></a>
+          <a href="/tools/#position-calculator"><span class="step">03</span><span><strong>Estimate your risk</strong></span><span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <p class="desk-note">Only an MT5-confirmed EA execution belongs in the public trade record. <a href="#labF">See how the record works</a>.</p>
+      </aside>
+    </div>
+    <section id="event-calendar" aria-labelledby="event-title">
+      <div class="event-heading">
+        <div><h3 id="event-title">Gold &amp; FX Event Calendar</h3><p>For a currency pair, check both sides.</p></div>
+        <a href="/learn/tracks/time-the-killzone/when-london-matters/">Understand session timing →</a>
+      </div>
+      <div class="event-filters">
+        <label>Market focus<select id="calendarMarket"><option value="USD">Gold / USD</option><option value="GBP,USD">GBPUSD</option><option value="GBP,JPY">GBPJPY</option><option value="EUR,GBP">EURGBP</option><option value="GBP,NZD">GBPNZD</option><option value="USD,EUR,GBP,JPY,AUD,NZD,CAD,CHF">Major currencies</option></select></label>
+        <label>Event importance<select id="calendarImportance"><option value="1">High</option><option value="0,1">Medium and high</option><option value="-1,0,1">All</option></select></label>
+      </div>
+      <p id="calendarLocalZone" class="event-zone">Event times use your device timezone.</p>
+      <div class="event-frame" id="calendarWidget" tabindex="0" role="region" aria-label="Scheduled event times and details; horizontally scrollable on narrow screens"></div>
+      <p id="calendarStatus" class="event-source" role="status">Loading scheduled events from TradingView...</p>
+      <p class="event-source"><a href="https://www.tradingview.com/economic-calendar/" target="_blank" rel="noopener">Economic calendar by TradingView ↗</a> · Scheduled events only. Unexpected headlines are not covered. A release is context, not an entry signal.</p>
+      <noscript><p>Open the TradingView calendar above to see upcoming events.</p></noscript>
+    </section>
+    <section class="learning-lab" id="labF">
+  <div class="lab-h">
+    <p class="kick">Words used in trade updates</p>
+    <h2>How research becomes a public record</h2>
+    <p>Tap a stage to see what the word means in a trade update. This explains the words, not how the EA makes decisions.</p>
+  </div>
+  <div class="lab-body">
+    <div class="flow" id="Fflow" role="group" aria-label="Lifecycle stages"><button type="button" aria-pressed="true" class="stg"><span class="n">01</span>Research setup</button><button type="button" aria-pressed="false" class="stg"><span class="n">02</span>EA confirmed</button><button type="button" aria-pressed="false" class="stg"><span class="n">03</span>T1 protected</button><button type="button" aria-pressed="false" class="stg"><span class="n">04</span>T2 managed</button><button type="button" aria-pressed="false" class="stg"><span class="n">05</span>T3 / closed</button><button type="button" aria-pressed="false" class="stg"><span class="n">06</span>Evidence archived</button></div>
+    <div aria-live="polite" role="status" class="stgx" id="Fx">A setup identified on TradingView or in analysis. An observation to examine, outside the EA execution record.</div>
+    <div class="states">
+      <span class="stt">break-even = stop moved to entry</span>
+      <span class="stt">partial close = part of the position taken off</span>
+      <span class="stt">invalidation = the read no longer holds</span>
+      <span class="stt">setup expiry = conditions met, follow-through didn’t</span>
+    </div>
+    <p class="honest"><b>Research is not execution.</b> A setup enters this record only when the MT5 EA confirms a trade. A record of what the system did — not a claim about what it will do.</p>
+  </div>
+<details class="static-readings"><summary>Read the observations and failure states</summary><ol><li><strong>Research setup</strong>: A setup identified on TradingView or in analysis. An observation to examine, outside the EA execution record.</li><li><strong>EA confirmed</strong>: The MT5 Expert Advisor confirms execution. This is the line where research becomes part of the public record.</li><li><strong>T1 protected</strong>: A reporting label for a confirmed first objective or protection event. It does not promise that a target will be reached or specify a stop change.</li><li><strong>T2 managed</strong>: A label for a confirmed management event. Read the actual update for what changed; no management rule is implied here.</li><li><strong>T3 / closed</strong>: The final stage, or the position closes. The outcome is recorded either way — including when it’s a loss.</li><li><strong>Evidence archived</strong>: The completed record is archived, timestamped. A record of what the system did — never a claim about what it will do.</li></ol><p>A setup can expire or invalidate before execution. A confirmed position can close at a loss without reaching any target. These are vocabulary labels, not a mandatory sequence.</p><p>Break-even describes a stop level; spread, fees and slippage can still produce a net loss.</p></details></section>
+    <p class="data-note">TradingView widget data may be real-time or delayed depending on the selected market feed and viewer entitlements. It is independent from the broker prices used by the MT5 EA. The lifecycle explains reporting terms; this page does not show current account status.</p>
+  </div>
+</section>

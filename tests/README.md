@@ -7,3 +7,5 @@ With Playwright installed and the site served locally, run `node tests/browser.c
 The browser check covers blank inputs and recovery, directional stops, minimum size, account-currency labels, fractional pips, mobile overflow, calendar filters and fallback, and the first learning step. It stubs the daily FX-rate response so the result does not depend on API uptime. Verify the live TradingView calendar and its timezone manually after deployment; event names change and should not be hard-coded into a regression test. Run `node tests/navigation.browser.cjs` to check the beginner entry route and both mobile menus after scrolling.
 
 The preview renderer used in local development is not a native Jekyll build. Confirm the GitHub Pages build after deployment.
+
+Run `node tests/friendly.browser.cjs` to check lesson progress, search, tap-to-explain terms, folded lesson text, hidden quiz answers, the homepage guess and tools, the trade plan builder, redirects from old homepage links, internal links and mobile overflow on every page.
