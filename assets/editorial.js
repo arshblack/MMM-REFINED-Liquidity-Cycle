@@ -52,4 +52,17 @@
     filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     rows.forEach(row => { row.hidden = topic !== 'all' && row.dataset.noteTopic !== topic; });
   }));
+
+  /* Short first: the answer and the thing to try. The rest folds into one drawer. */
+  const body = document.querySelector('.article-body[data-minutes]');
+  const sign = body && body.querySelector(':scope > .author-signoff');
+  if (sign) {
+    const keep = n => n.matches('.direct-answer,.note-lab');
+    const all = []; for (let n = body.firstElementChild; n && n !== sign; n = n.nextElementSibling) all.push(n);
+    const full = document.createElement('details'); full.className = 'full'; full.id = 'full-note';
+    const bar = document.createElement('summary'), mins = document.createElement('small'); mins.textContent = body.dataset.minutes + ' min'; bar.append('Read the full note', mins); full.append(bar);
+    all.filter(n => !keep(n)).forEach(n => full.append(n)); sign.before(full);
+    const reveal = () => { const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && full.contains(t)) { full.open = true; t.scrollIntoView(); } };
+    addEventListener('hashchange', reveal); reveal();
+  }
 })();

@@ -23,7 +23,7 @@ lesson_title: "Use the Foundations risk calculator"
 If gold moves from `4500.00` to `4501.00`, the unambiguous statement is: **price moved one US dollar per quoted ounce**. Calling that 100 pips or 10 pips depends on the convention being used. The price move itself does not change.
 
 <div class="note-lab">
-  <div class="note-lab-head"><div><small>Interactive distance lab</small><strong>See how the convention changes the count</strong></div><span>Not a lot-size calculator</span></div>
+  <div class="note-lab-head"><div><strong>Same move, two pip counts</strong></div><span>Not a lot-size calculator</span></div>
   <div class="pip-calc">
     <label>Start price<input id="noteStart" type="number" step="0.01" value="4500"></label>
     <label>End price<input id="noteEnd" type="number" step="0.01" value="4502"></label>

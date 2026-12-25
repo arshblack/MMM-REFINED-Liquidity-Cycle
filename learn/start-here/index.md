@@ -25,7 +25,7 @@ This page gives you the minimum foundation needed to read an XAUUSD trade plan w
     <div><small>Visual lab 01</small><strong>Entry, invalidation, and target</strong></div>
     <span>Long setup example</span>
   </header>
-  <div class="trade-plan-visual" role="img" aria-label="Candlestick chart showing a long entry after a pullback, invalidation below structure, a partial objective at one R, and a final target at two R">
+  <div class="trade-plan-visual" tabindex="0" role="img" aria-label="Candlestick chart showing a long entry after a pullback, invalidation below structure, a partial objective at one R, and a final target at two R">
     <svg viewBox="0 0 760 330" aria-hidden="true">
       <defs>
         <linearGradient id="rewardZone" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3FE0C5" stop-opacity=".04"/><stop offset="1" stop-color="#3FE0C5" stop-opacity=".18"/></linearGradient>

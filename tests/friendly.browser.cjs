@@ -38,14 +38,10 @@ const pages = ['/', '/learn/', '/learn/start-here/', '/learn/glossary/', '/tools
       await page.goto('about:blank'); await page.goto(base + '/#' + old); await page.waitForURL(base + now);
     }
 
-    /* homepage: guess, tools at each stop, progress, plan hand-over */
+    /* homepage: tools at each stop, progress, plan hand-over */
     await page.goto(base + '/');
-    await page.locator('[data-call="up"]').click();
-    await page.locator('#callAgain').waitFor({ timeout: 15000 });
-    assert.match(await page.locator('#callTitle').textContent(), /^(Up|Down|Nowhere)\.$/);
-    assert.match(await page.locator('#callSay').textContent(), /[01] for 1\./);
-    await page.locator('#callAgain').click();
-    assert.equal(await page.locator('#callTitle').textContent(), 'Where does gold go next?');
+    assert.equal(await page.locator('h1').textContent(), 'Learn to read gold.');
+    assert.equal(await page.locator('.look').getAttribute('href'), '#start');
     await page.locator('#lot').fill('0.5');
     assert.equal(await page.locator('#lotMoney').textContent(), '$50');
     await page.locator('#stop-4 .ask button').first().click();

@@ -23,7 +23,7 @@ lesson_title: "Continue to session and news timing"
 The practical mistake is searching for one cause. Gold can rise with a stronger dollar during a risk shock, fall after apparently supportive inflation news, or reverse an initial FOMC move once liquidity returns. The relationship changes because several forces are being repriced at the same time.
 
 <div class="note-lab">
-  <div class="note-lab-head"><div><small>Interactive pressure map</small><strong>Combine context without manufacturing certainty</strong></div><span>Historical relationships</span></div>
+  <div class="note-lab-head"><div><strong>What's pushing gold?</strong></div><span>Historical relationships</span></div>
   <div class="driver-board">
     <label class="driver-control"><small>US dollar</small><strong>Currency pressure</strong><select data-driver="dollar"><option value="neutral">Neutral</option><option value="weaker">Weaker</option><option value="stronger">Stronger</option></select></label>
     <label class="driver-control"><small>Real yields</small><strong>Opportunity cost</strong><select data-driver="rates"><option value="neutral">Neutral</option><option value="falling">Falling</option><option value="rising">Rising</option></select></label>

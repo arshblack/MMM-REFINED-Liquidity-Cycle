@@ -37,17 +37,12 @@
 <body>
 {% include site-nav.html %}
 <div class="read-progress" aria-hidden="true"></div>
-<main class="w editorial-main" id="content">
-  <div class="editorial-crumb"><a href="{{ '/' | relative_url }}">Home</a><i></i><a href="{{ '/gold-notes/' | relative_url }}">Gold Notes</a>{% if page.page_type == 'article' %}<i></i><span>{{ page.topic }}</span>{% endif %}</div>
+{% if page.page_type != 'article' %}<div class="cover"><img src="{{ '/assets/covers/8.jpg' | relative_url }}" alt="" width="1600" height="640"></div>{% endif %}
+<main class="w editorial-main{% if page.page_type != 'article' %} shell{% endif %}" id="content">
   {% if page.page_type == 'article' %}
-  <header class="article-header">
-    <div class="article-index"><b>Gold Note {{ page.note_number }}</b><span>{{ page.topic }}</span><span>{{ page.reading_time }} min read</span><span>{{ page.published }}</span></div>
-    <div>
-      <div class="article-kicker">{{ page.query }}</div>
-      <h1>{{ page.title }}</h1>
-      <p class="article-dek">{{ page.dek }}</p>
-      <div class="article-meta"><span>Written by Arshly Phiri</span><span>Reviewed {{ page.updated | default: page.published }}</span><span>Education, not a signal</span></div>
-    </div>
+  <header class="article-header plain">
+    <div class="lesson-top"><a href="{{ '/gold-notes/' | relative_url }}">← All notes</a><span>{{ page.reading_time }} min</span></div>
+    <h1>{{ page.title }}</h1>
   </header>
   <div class="article-shell">
     <aside class="article-rail" aria-label="Article route">
@@ -56,9 +51,9 @@
       <a href="{{ '/learn/start-here/' | relative_url }}">Gold Foundations</a>
       <a href="{{ '/desk/' | relative_url }}">Gold Desk</a>
     </aside>
-    <article class="article-body">
+    <article class="article-body" data-minutes="{{ page.reading_time }}">
       {{ content }}
-      <div class="author-signoff" aria-label="About the author"><div class="author-mark" aria-hidden="true">AP</div><div class="author-copy"><small>Written by</small><strong>{{ site.author.name }}</strong><p>{{ site.author.role }}. {{ site.author.bio }}</p></div><div class="author-review">Reviewed<br>{{ page.updated | default: page.published }}</div></div>
+      <div class="author-signoff" aria-label="About the author"><div class="author-mark" aria-hidden="true">AP</div><div class="author-copy"><small>Written by</small><strong>{{ site.author.name }}</strong></div><div class="author-review">Reviewed<br>{{ page.updated | default: page.published }}</div></div>
       <div class="article-next">
         <div><small>Next step</small><strong>{{ page.lesson_title }}</strong></div>
         <a href="{{ page.lesson_url | relative_url }}">Open lesson →</a>

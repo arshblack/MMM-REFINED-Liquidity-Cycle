@@ -6,9 +6,6 @@
   <meta name="description" content="A private 30-day trading discipline tracker for the Refined Liquidity community.">
   <title>30-Day Discipline Tracker | Refined Liquidity</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,11 +16,11 @@
         <span><strong>Refined</strong> Liquidity</span>
       </a>
       <div class="topbar-actions">
-        <a class="quiet-link" href="../start/">Start Here</a>
+        <a class="quiet-link" href="../learn/start-here/">Start Here</a>
         <a class="quiet-link" href="../learn/">Learn</a>
         <a class="quiet-link" href="../gold-notes/">Notes</a>
         <a class="quiet-link" href="../desk/">Gold Desk</a>
-        <a class="quiet-link" href="../#community">Community</a>
+        <a class="quiet-link" href="../tools/">Tools</a>
         <a class="quiet-link" href="https://t.me/+C0YWOPmOFu02YmVk" target="_blank" rel="noopener">Join the Matrix →</a>
         <button class="button button-ghost hidden" id="signOutButton" type="button">Sign out</button>
       </div>
@@ -32,19 +29,16 @@
     <main>
       <section class="auth-view" id="authView">
         <div class="auth-copy">
-          <p class="eyebrow">Refined Liquidity / Private workspace</p>
-          <h1>Trade the cycle.<br><em>Keep the record.</em></h1>
-          <p class="lede">A calm 30-day practice for traders who want to measure their decisions, not chase their last result.</p>
-          <div class="trust-row"><span>Private journal</span><span>30 days free</span><span>XAUUSD first</span></div>
+          <h1>30 days. Did you follow your plan?</h1>
+          <p class="lede">Score your decisions, not your results. Private and free.</p>
         </div>
         <div class="auth-card">
-          <div class="card-kicker">Start the challenge</div>
           <h2>Enter your email.</h2>
-          <p>We will send a secure magic link. No password to remember.</p>
+          <p>We'll send you a sign-in link. No password.</p>
           <form id="magicLinkForm">
             <label for="email">Email address</label>
             <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-            <button class="button button-primary" type="submit">Send magic link <span aria-hidden="true">→</span></button>
+            <button class="button button-primary" type="submit">Send the link <span aria-hidden="true">→</span></button>
           </form>
           <p class="form-message" id="authMessage" role="status"></p>
           <p class="fine-print">Education and self-review only. This is not a signal service or financial advice.</p>

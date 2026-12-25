@@ -1,4 +1,4 @@
-/* Homepage: the guess, the flight past six lessons, and one small thing to try at each. */
+/* Homepage: the flight past six lessons, and one small thing to try at each. */
 (() => {
   'use strict';
   const moved = { 'gold-desk': '/desk/', 'event-calendar': '/desk/#event-calendar', labF: '/desk/#labF', methodology: '/method/', cycle: '/method/#cycle', automation: '/method/#automation', curriculum: '/learn/#tracks', 'visual-labs': '/learn/#visual-labs', 'tracker-intro': '/tracker/', 'gold-notes': '/gold-notes/' };
@@ -15,36 +15,28 @@
   const start = () => {
     try { wall = window.GoldWall($('#gold'), { calm, words, hour: () => hourIn('Europe/London') }); } catch (e) { console.warn("3D chart unavailable:", e.message); return; }
     stage.classList.add('is-live');
-    if (!calm && matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => wall.aim(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1), { passive: true });
+    if (!calm) { /* the lamp follows a mouse, a finger or the tilt of the phone */
+      const aim = (x, y) => wall && wall.aim(Math.max(-1, Math.min(1, x)), Math.max(-1, Math.min(1, y)));
+      addEventListener('pointermove', e => aim(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1), { passive: true });
+      addEventListener('touchmove', e => aim(e.touches[0].clientX / innerWidth * 2 - 1, e.touches[0].clientY / innerHeight * 2 - 1), { passive: true });
+      let rest = null; addEventListener('deviceorientation', e => { if (e.gamma === null) return; if (rest === null) rest = e.beta; rest += (e.beta - rest) * .02; aim(e.gamma / 28, (e.beta - rest) / 28); });
+    }
     where(true);
   };
   $('#gold').addEventListener('webglcontextlost', e => { e.preventDefault(); stage.classList.remove('is-live'); wall = null; });
 
   /* scroll position -> place on the chart */
-  const rail = $$('.rail a');
+  const rail = $$('.rail a'), panels = $$('.stop .panel');
   function where(jump) {
     let p = 0; const y = scrollY;
     for (let i = 0; i < stops.length; i++) { const a = stops[i].offsetTop, next = stops[i + 1]; if (!next || y < next.offsetTop) { p = next ? i + Math.max(0, (y - a) / (next.offsetTop - a)) : i; break; } }
     if (wall) wall[jump === true ? 'jump' : 'go'](p);
+    panels.forEach(el => { const top = el.getBoundingClientRect().top; el.style.opacity = top < 0 ? Math.max(0, 1 + top / (innerHeight * .3)).toFixed(3) : ''; });
     const at = Math.round(p); rail.forEach((a, i) => a.toggleAttribute('aria-current', i + 1 === at));
   }
   addEventListener('scroll', where, { passive: true }); addEventListener('resize', where);
   where();
   Promise.race([document.fonts ? Promise.all([document.fonts.load('expanded 800 40px Archivo'), document.fonts.load('500 40px Archivo')]) : 0, new Promise(r => setTimeout(r, 1500))]).then(start, start);
-
-  /* where does gold go next? */
-  const title = $('#callTitle'), say = $('#callSay'), picks = $$('[data-call]'), again = $('#callAgain'), names = { up: 'Up', down: 'Down', nowhere: 'Nowhere' };
-  let tries = 0, hits = 0;
-  picks.forEach(b => b.addEventListener('click', () => {
-    const real = Object.keys(names)[Math.floor(Math.random() * 3)], mine = b.dataset.call;
-    picks.forEach(x => { x.disabled = true; x.setAttribute('aria-pressed', String(x === b)); }); say.textContent = 'Watch.';
-    setTimeout(() => {
-      tries++; if (real === mine) hits++;
-      title.textContent = names[real] + '.'; say.textContent = (real === mine ? 'You called it. ' : 'You said ' + names[mine].toLowerCase() + '. ') + hits + ' for ' + tries + '.' + (tries > 2 ? ' Guessing gets about 1 in 3.' : '');
-      $('.call').hidden = true; again.hidden = false; again.focus({ preventScroll: true });
-    }, wall ? wall.call(real) : 0);
-  }));
-  again.addEventListener('click', () => { if (wall) wall.fresh(tries); title.textContent = 'Where does gold go next?'; say.textContent = ''; again.hidden = true; $('.call').hidden = false; picks.forEach(x => { x.disabled = false; x.setAttribute('aria-pressed', 'false'); }); picks[0].focus({ preventScroll: true }); });
 
   /* 1. lot size */
   const lot = $('#lot'); const money = () => { const v = +lot.value; $('#lotSize').textContent = v.toFixed(2) + ' lots'; $('#lotMoney').textContent = '$' + Math.round(v * 100); };

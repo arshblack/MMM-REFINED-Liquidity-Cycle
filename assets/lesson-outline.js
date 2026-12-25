@@ -28,6 +28,16 @@
 
   /* Compact lesson: diagram, one thing to try, questions. The full text folds into one drawer. */
   const article = document.querySelector('article[data-compact]');
+  const track = document.querySelector('article[data-track]');
+  if (track) { /* track pages: opening line and lesson list first, the background in a drawer */
+    const end = track.querySelector(':scope > .author-signoff'), all = []; for (let n = outline.nextElementSibling; n && n !== end; n = n.nextElementSibling) all.push(n);
+    const at = all.findIndex(n => n.tagName === 'H2' && /^the lessons/i.test(n.textContent.trim()));
+    if (end && at > -1) {
+      const show = [all.find(n => n.tagName === 'P'), all[at]]; for (let i = at + 1; i < all.length && all[i].tagName !== 'H2'; i++) show.push(all[i]);
+      const more = document.createElement('details'); more.className = 'full'; const s = document.createElement('summary'); s.textContent = 'About this track'; more.append(s); outline.remove();
+      all.filter(n => !show.includes(n)).forEach(n => more.append(n)); end.before(...show, more);
+    }
+  }
   if (!article) return;
   const quick = article.querySelector(':scope > .quick'), finish = article.querySelector(':scope > .finish');
   if (!quick || !finish) return;

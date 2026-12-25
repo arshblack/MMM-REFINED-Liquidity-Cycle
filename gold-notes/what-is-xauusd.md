@@ -23,7 +23,7 @@ lesson_title: "Continue to Gold Foundations"
 That definition gets you through the symbol. It does not yet tell you the contract size, tick value, trading hours, spread, or whether your platform is showing a broker CFD, an OTC spot reference, or an exchange-traded futures contract. Those details decide how the position behaves in your account.
 
 <div class="note-lab">
-  <div class="note-lab-head"><div><small>Interactive quote lab</small><strong>Read the pair before reading the chart</strong></div><span>Illustrative price</span></div>
+  <div class="note-lab-head"><div><strong>Move the quote</strong></div><span>Illustrative price</span></div>
   <div class="quote-machine">
     <div class="quote-asset"><small>Base asset</small><strong>XAU · Gold</strong></div>
     <div class="quote-divider">priced in</div>

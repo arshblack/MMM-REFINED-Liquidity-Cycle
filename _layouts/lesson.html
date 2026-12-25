@@ -36,7 +36,7 @@
 <div class="read-progress" aria-hidden="true"></div>
 {% assign cover = 0 %}{% for s in site.data.journey %}{% if s.url == page.url %}{% assign cover = forloop.index %}{% endif %}{% endfor %}{% if page.permalink == '/learn/' %}{% assign cover = 7 %}{% endif %}{% if cover > 0 %}<div class="cover"><img src="{{ '/assets/covers/' | append: cover | append: '.jpg' | relative_url }}" alt="" width="1600" height="640"></div>{% endif %}
 <main class="w shell" id="content">
-  <article{% if cover > 0 and cover < 7 %} data-minutes="{{ page.reading_time }}" data-compact{% endif %}>
+  <article{% if cover > 0 and cover < 7 %} data-minutes="{{ page.reading_time }}" data-compact{% elsif cover == 0 %} data-track{% endif %}>
     {% assign step_no = 0 %}{% for s in site.data.journey %}{% if s.url == page.url %}{% assign step_no = forloop.index %}{% assign step = s %}{% endif %}{% endfor %}
     {% unless page.permalink == '/learn/' %}
     <div class="lesson-top"><a href="{{ '/learn/' | relative_url }}">← All lessons</a>{% if step_no > 0 %}<span>Lesson {{ step_no }} of {{ site.data.journey | size }} · {{ step.minutes }} min</span>{% endif %}</div>

@@ -11,11 +11,11 @@ uniform sampler2D noise;uniform vec3 eye;uniform vec4 focus;
 vec3 film(vec3 c,vec2 px){c*=focus.w;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);c=pow(clamp(c,0.,1.),vec3(1./2.2));
  return c+(fract(sin(dot(px,vec2(12.9898,78.233)))*43758.5453)-.5)*.022;}`;
   const BAR_VS = `#version 300 es
-in vec3 core,nrm;in vec3 ic,ih;in vec2 im;uniform mat4 vp;out vec3 N,W,L,H;flat out vec2 M;
+in vec3 core,nrm;in vec3 ic,ih;in vec3 im;uniform mat4 vp;out vec3 N,W,L,H;flat out vec3 M;
 void main(){float r=min(.055,min(ih.x,ih.y)*.55);L=core*(ih-r)+nrm*r;N=nrm;W=ic+L;H=ih;M=im;gl_Position=vp*vec4(W,1.);}`;
   const BAR_FS = `#version 300 es
 ${COMMON}
-uniform sampler2D stamps;uniform vec2 key;in vec3 N,W,L,H;flat in vec2 M;out vec4 o;
+uniform sampler2D stamps;uniform vec2 key;uniform float time;in vec3 N,W,L,H;flat in vec3 M;out vec4 o;
 float slab(vec2 p,vec2 c,vec2 s,float b){vec2 d=abs(p-c)-s;return (1.-smoothstep(-b,b,d.x))*(1.-smoothstep(-b,b,d.y));}
 /* a dark photo studio: one big softbox, one strip, a top bank and a cool kicker */
 vec3 studio(vec3 r,float b){
@@ -40,7 +40,7 @@ void main(){
  vec2 q=W.xy+W.z*vec2(.7,.3);
  vec3 w1=texture(noise,q*.055).rgb-.5,w2=texture(noise,q*.31+.4).rgb-.5,sc=texture(noise,q*vec2(2.6,.16)).rgb-.5,fine=texture(noise,q*2.1).rgb;
  float front=smoothstep(.9,.99,n.z);
- vec4 st=cell(L.xy)*front*step(.5,metal);
+ vec4 st=cell(L.xy)*front*step(.5,metal)*(1.-smoothstep(.02,.35,M.z));
  n=normalize(n+vec3(w1.xy*.16+w2.xy*.045+sc.xy*.018,0.)*(.35+.65*front));
  n=normalize(n+vec3(L.xy/H.xy*vec2(.10,.05),0.)*front);
  n=normalize(n-vec3(st.xy,0.)*2.6);
@@ -56,6 +56,12 @@ void main(){
  c*=mix(.5,1.,smoothstep(${(FRONT - DEPTH).toFixed(2)}-.05,${(FRONT + DEPTH).toFixed(2)},W.z));
  float crease=1.-smoothstep(.0,.6,abs(st.x)+abs(st.y));c*=mix(.72,1.,crease);
  float d=length(W.xy-focus.xy)/focus.z;c*=mix(1.,.16,smoothstep(.45,1.5,d));
+ if(M.z>.03){ /* molten: a bright core under a moving, cooling crust */
+  float f1=texture(noise,q*.22+vec2(time*.021,-time*.034)).r,f2=texture(noise,q*.63+vec2(-time*.03,time*.017)).g;
+  float crust=smoothstep(.30,.72,f1*.65+f2*.35);float edge=max(smoothstep(.35,1.,abs(L.x)/H.x)*.35,smoothstep(.55,1.,abs(L.y)/H.y)*.2);
+  float T=clamp(M.z*1.18-(1.-M.z)*crust*1.1-crust*.62-edge*.55,0.,1.);
+  vec3 g=vec3(.26,.030,.0)*smoothstep(.02,.34,T)+vec3(.95,.20,.004)*smoothstep(.20,.58,T)+vec3(1.25,.78,.07)*smoothstep(.50,.86,T)+vec3(1.1,1.35,.55)*smoothstep(.84,1.08,T);
+  c*=1.-.9*smoothstep(.0,.22,T);c=c+g*smoothstep(.03,.16,M.z);}
  o=vec4(film(c,gl_FragCoord.xy),1.);}`;
   const WALL_VS = `#version 300 es
 in vec2 p;in vec4 rect;in vec3 kind;uniform mat4 vp;out vec2 P,U,S;flat out vec3 K;out vec3 W;
@@ -77,6 +83,7 @@ void main(){
  if(K.x<2.5){ /* light line */
   float y=abs(P.y);float e=1.-smoothstep(.72,1.,abs(U.x));float a=(exp(-y*y*900.)*1.1+exp(-y*7.)*.20)*e*K.z;
   o=vec4(vec3(.30,.95,.82)*a+vec3(.6)*exp(-y*y*2600.)*e*K.z*.5,a*.4);return;}
+ if(K.x>3.5){float g=length(U);o=vec4(vec3(.92,.36,.02)*pow(max(0.,1.-g),2.4)*K.z,.10*pow(max(0.,1.-g),2.)*K.z);return;} /* heat */
  /* warm light thrown back by the gold */
  float r=length(U);o=vec4(vec3(.42,.27,.09)*pow(max(0.,1.-r),2.)*K.z,0.);}`;
   const program = (vs, fs, names) => {
@@ -96,7 +103,7 @@ void main(){
   }
   const attribs = (buffer, data, list, stride, divisor) => { gl.bindBuffer(gl.ARRAY_BUFFER, buffer); if (data) gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); list.forEach(([loc, size, off]) => { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride, off); gl.vertexAttribDivisor(loc, divisor); }); };
   const barVao = gl.createVertexArray(), barBuf = gl.createBuffer(); gl.bindVertexArray(barVao);
-  attribs(gl.createBuffer(), new Float32Array(mesh), [[0, 3, 0], [1, 3, 12]], 24, 0); attribs(barBuf, null, [[2, 3, 0], [3, 3, 12], [4, 2, 24]], 32, 1);
+  attribs(gl.createBuffer(), new Float32Array(mesh), [[0, 3, 0], [1, 3, 12]], 24, 0); attribs(barBuf, null, [[2, 3, 0], [3, 3, 12], [4, 3, 24]], 36, 1);
   const wallVao = gl.createVertexArray(), wallBuf = gl.createBuffer(); gl.bindVertexArray(wallVao);
   attribs(gl.createBuffer(), new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]), [[0, 2, 0]], 8, 0); attribs(wallBuf, null, [[1, 4, 0], [2, 3, 16]], 28, 1);
 
@@ -142,31 +149,35 @@ void main(){
   }
   stamps(options.words);
 
-  /* ---------- the invented market. World units, never prices ---------- */
-  const HISTORY = 13, NEXT = 6, FORM = 620, LEVEL = 60, scale = v => (v - 38) * .235;
-  let past = [], ending = null, began = 0;
-  function history(n) {
-    let s = 101 + n * 7919; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, last0 = 26 + r() * 8;
-    const turn = 3 + Math.floor(r() * 2), again = 9 + Math.floor(r() * 2), low = 36 + r() * 8;
-    const path = [[0, last0], [turn, 56], [turn + 3, low], [again, 56], [HISTORY - 2, 43 + r() * 4], [HISTORY - 1, 51]];
-    const at = i => { for (let k = 1; k < path.length; k++) if (i <= path[k][0]) { const [a, p] = path[k - 1], [b, q] = path[k]; return p + (q - p) * (i - a) / (b - a); } return 51; };
-    let o = last0 - 9; past = [];
-    for (let i = 0; i < HISTORY; i++) { let c = i === HISTORY - 1 ? 51 : Math.min(57, at(i) + (r() - .5) * 7); if (Math.abs(c - o) < 1.2) c = o + (r() > .5 ? 1.6 : -1.6); let h = Math.min(58.6, Math.max(o, c) + .8 + r() * r() * 9); if (i === turn || i === again) h = LEVEL; past.push([o, h, Math.min(o, c) - .8 - r() * r() * 9, c]); o = c; }
+  /* ---------- the invented market. World units, never prices ----------
+     It casts itself: the open candle is molten and still moving; once it closes, it sets. */
+  const NOW = 14, SPAN = 16, OPEN = 3600, CAST = 105, scale = v => (v - 38) * .235;
+  let age = 0, head = 0, slide = 0; const market = [];
+  let mseed = 90210, drift = 0; const mr = () => (mseed = (mseed * 48271) % 2147483647) / 2147483647;
+  function next() {
+    const o = market.length ? market[market.length - 1].c : 30; drift = drift * .55 + (mr() - .5) * 13 + (50 - o) * .11;
+    let c = Math.max(24, Math.min(76, o + drift)); if (Math.abs(c - o) < 1.8) c = o + (drift < 0 ? -2.2 : 2.2);
+    market.push({ o, c, h: Math.max(o, c) + .8 + mr() * mr() * 11, l: Math.min(o, c) - .8 - mr() * mr() * 11, seed: mr() * 9 });
   }
-  history(0);
-  const endings = {
-    down: [[51, 74, 48, 53], [53, 56, 41, 43], [43, 47, 38, 45.5], [45.5, 47, 31, 32.5], [32.5, 36, 26, 28], [28, 30, 13, 15]],
-    up: [[51, 74, 48, 71], [71, 74, 65, 67], [67, 79, 66, 77.5], [77.5, 80, 73, 75], [75, 87, 74, 85.5], [85.5, 94, 84, 92.5]],
-    nowhere: [[51, 74, 48, 53.5], [53.5, 58, 48, 50], [50, 57, 46, 55], [55, 58, 49, 51], [51, 55, 45.5, 48], [48, 57, 47, 53]]
-  };
-  function forming([o, h, l, c], t, k) { /* visits its low and high before it closes, with small ticks */
-    if (t >= 1) return [o, h, l, c];
-    const stops = c >= o ? [o, l, h, c] : [o, h, l, c], q = t * 3, i = Math.min(2, Math.floor(q)), f = q - i, e = f * f * (3 - 2 * f);
-    const p = Math.max(l, Math.min(h, stops[i] + (stops[i + 1] - stops[i]) * e + Math.sin(t * 57 + k) * (1 - t) * 1.6)), seen = stops.slice(0, i + 1).concat(p);
-    return [o, Math.max(...seen), Math.min(...seen), p];
+  for (let i = 0; i <= SPAN; i++) next();
+  market.forEach((m, i) => { m.at = 250 + i * CAST; m.span = i === SPAN ? OPEN : 520; }); head = slide = SPAN;
+  const live = () => market[head];
+  function forming(m, t) { /* visits its low and high before it closes, with small ticks */
+    if (t >= 1) return [m.o, m.h, m.l, m.c];
+    const stops = m.c >= m.o ? [m.o, m.l, m.h, m.c] : [m.o, m.h, m.l, m.c], q = t * 3, i = Math.min(2, Math.floor(q)), f = q - i, e = f * f * (3 - 2 * f);
+    const tick = (Math.sin(t * 43 + m.seed) + Math.sin(t * 97 + m.seed * 3) * .6) * Math.min(1, t * 8) * (1 - t);
+    const p = Math.max(m.l, Math.min(m.h, stops[i] + (stops[i + 1] - stops[i]) * e + tick)), seen = stops.slice(0, i + 1).concat(p);
+    return [m.o, Math.max(...seen), Math.min(...seen), p];
   }
+  function advance(dt) {
+    age += dt; const m = live();
+    if (age > m.at + m.span) { next(); head++; Object.assign(live(), { at: age, span: OPEN * (.8 + mr() * .5) }); if (market.length > 60) { market.splice(0, 30); head -= 30; slide -= 30; } }
+    slide += (head - slide) * (1 - Math.exp(-dt / 420));
+  }
+  const heat = m => calm && m !== live() ? 0 : age < m.at + m.span ? 1 : Math.exp(-(age - m.at - m.span) / 1500);
+
   /* the lesson stretch: every seventh candle is a stamped bar */
-  const FIRST = HISTORY + NEXT + 5, lessons = [], bars = [], lines = [];
+  const FIRST = 24, lessons = [], bars = [], lines = [];
   { let y = 0; seed = 4242;
     for (let i = 0; i < 46; i++) {
       const k = (i - 5) / 7, stop = Number.isInteger(k) && k < 6;
@@ -180,7 +191,7 @@ void main(){
   /* ---------- camera ---------- */
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const l = Math.hypot(...a); return [a[0] / l, a[1] / l, a[2] / l]; }, mix = (a, b, t) => a + (b - a) * t, ease = t => { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (6 * t - 15) + 10); };
   const spots = tall => [
-    { x: (tall ? 12.4 : 10.2) * STEP, y: tall ? 4.1 : 3.3, d: tall ? 41 : 26, yaw: tall ? .3 : .44, pitch: -.09 },
+    { x: (tall ? 12 : 10.6) * STEP, y: tall ? 3.1 : 2.7, d: tall ? 39 : 25, yaw: tall ? .3 : .44, pitch: -.09 },
     ...bars.map((b, i) => ({ x: b.x, y: b.y + (i === 2 ? .45 : 0), d: tall ? (i === 2 ? 12.4 : 11.2) : (i === 2 ? 10.6 : 9.4), yaw: [.42, -.4, .36, -.44, .3, .5][i], pitch: [-.05, -.1, -.14, -.06, -.08, -.04][i] })),
     { x: (FIRST + 33) * STEP, y: bars[5].y - 1, d: tall ? 46 : 32, yaw: -.62, pitch: -.1 }
   ];
@@ -199,33 +210,38 @@ void main(){
 
     /* the clock stop turns the lamp like a sundial */
     const dial = Math.max(0, 1 - Math.abs(place - 5) * 1.6), hour = options.hour(), ang = (hour / 24) * Math.PI * 2, idle = calm ? 0 : Math.sin(now / 6100) * .05;
-    const shx = mix(.5, -Math.sin(ang) * 2.1, dial) + idle, shy = mix(-.72, -Math.max(.35, Math.abs(Math.cos(ang))) * 1.5, dial), keyX = mix(0, Math.sin(ang) * .5, dial) + idle * 2, keyY = mix(0, .12, dial);
+    const shx = mix(.5, -Math.sin(ang) * 2.1, dial) + idle - px * .3, shy = mix(-.72, -Math.max(.35, Math.abs(Math.cos(ang))) * 1.5, dial), keyX = mix(0, Math.sin(ang) * .5, dial) + idle * 2 + px * .34, keyY = mix(0, .12, dial) - py * .2;
 
     const inst = [], back = [], glow = [], reach = d * Math.tan(.262) * Math.max(1, as) * 1.9 + 4;
-    const put = (x, o, hi, lo, c, id) => {
+    const put = (x, o, hi, lo, c, id, hot = 0) => {
       if (Math.abs(x - look[0]) > reach) return; const up = c >= o ? 1 : 0, a = Math.min(o, c), b = Math.max(o, c), my = (a + b) / 2, hh = Math.max(.06, (b - a) / 2), wm = (hi + lo) / 2, wh = Math.max(.02, (hi - lo) / 2);
-      inst.push(x, wm, FRONT, .05, wh, .05, up, -1, x, my, FRONT, HALF, hh, DEPTH, up, id ? id : hh > .3 ? 0 : -1);
+      inst.push(x, wm, FRONT, .05, wh, .05, up, -1, hot * .8, x, my, FRONT, HALF, hh, DEPTH, up, id ? id : hh > .3 ? 0 : -1, hot);
+      if (hot > .02) glow.push(x, my, HALF + 3.1, hh + 3.1, 4, 0, hot * .55, x, my, HALF + .9, hh + .9, 4, 0, hot * .7);
       back.push(x + shx * FRONT, wm + shy * FRONT, .05, wh, 1, .13, .5, x + shx * FRONT, my + shy * FRONT, HALF, hh, 1, .26 + dial * .1, .82, x + shx * .12, my + shy * .12, HALF, hh, 1, .14, .55);
       if (up) glow.push(x - .5, my - .1, 1.5, hh + 1, 3, 0, Math.min(1, hh) * .15);
     };
+    let price = null;
     if (place < 1.6) {
-      past.forEach((c, j) => put(j * STEP, ...c.map(scale), 0));
-      if (ending) endings[ending].forEach((c, j) => { const t = calm ? 1 : (now - began) / FORM - j; if (t > 0) put((HISTORY + j) * STEP, ...forming(c, Math.min(1, t), j * 5).map(scale), 0); });
+      if (calm) age = live().at + live().span * .62; else advance(dt);
+      for (let j = Math.max(0, head - SPAN); j <= head; j++) {
+        const m = market[j]; if (age < m.at) continue; const c = forming(m, (age - m.at) / m.span), f = Math.min(1, (j - slide + SPAN) * 1.2 + .001);
+        if (f <= 0) continue; put((NOW + j - slide) * STEP, ...c.map(scale), 0, heat(m)); price = scale(c[3]);
+      }
     }
     if (place > .1) lessons.forEach((c, j) => put((FIRST + j) * STEP, c[0], c[1], c[2], c[3], c[4]));
-    const rays = [{ x: 9.5 * STEP, y: scale(LEVEL), half: 12 * STEP }, ...lines].filter(l => Math.abs(l.x - look[0]) < reach + l.half).flatMap(l => [l.x, l.y, l.half, .001, 2, d > 20 ? .9 : .6, 1]);
+    const rays = [...(price === null ? [] : [{ x: 10 * STEP, y: price, half: 14 * STEP }]), ...lines].filter(l => Math.abs(l.x - look[0]) < reach + l.half).flatMap(l => [l.x, l.y, l.half, .001, 2, d > 20 ? .9 : .6, 1]);
     const sheet = new Float32Array([look[0], look[1], reach * 3, reach * 3, 0, 0, 0, ...glow, ...back, ...rays]);
 
     gl.viewport(0, 0, W, H); gl.clearColor(.02, .02, .022, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     const span = d * .262 * (tall ? 1.25 : 1.9) + .6;
-    for (const q of [wall, bar]) { gl.useProgram(q.p); gl.uniformMatrix4fv(q.u.vp, false, vp); gl.uniform1i(q.u.noise, 0); if (q.u.stamps) gl.uniform1i(q.u.stamps, 1); if (q.u.eye) gl.uniform3fv(q.u.eye, eye); if (q.u.key) gl.uniform2f(q.u.key, keyX, keyY); gl.uniform4f(q.u.focus, look[0], look[1], span, 1.12); }
+    for (const q of [wall, bar]) { gl.useProgram(q.p); gl.uniformMatrix4fv(q.u.vp, false, vp); gl.uniform1i(q.u.noise, 0); if (q.u.stamps) gl.uniform1i(q.u.stamps, 1); if (q.u.eye) gl.uniform3fv(q.u.eye, eye); if (q.u.key) gl.uniform2f(q.u.key, keyX, keyY); if (q.u.time) gl.uniform1f(q.u.time, calm ? 0 : now / 1000 % 3600); gl.uniform4f(q.u.focus, look[0], look[1], span, 1.12); }
     gl.disable(gl.DEPTH_TEST); gl.useProgram(wall.p); gl.bindVertexArray(wallVao); gl.bindBuffer(gl.ARRAY_BUFFER, wallBuf); gl.bufferData(gl.ARRAY_BUFFER, sheet, gl.DYNAMIC_DRAW); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, sheet.length / 7);
-    gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.useProgram(bar.p); gl.bindVertexArray(barVao); gl.bindBuffer(gl.ARRAY_BUFFER, barBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(inst), gl.DYNAMIC_DRAW); gl.drawArraysInstanced(gl.TRIANGLES, 0, mesh.length / 6, inst.length / 8);
+    gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.useProgram(bar.p); gl.bindVertexArray(barVao); gl.bindBuffer(gl.ARRAY_BUFFER, barBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(inst), gl.DYNAMIC_DRAW); gl.drawArraysInstanced(gl.TRIANGLES, 0, mesh.length / 6, inst.length / 9);
     gl.disable(gl.CULL_FACE);
   }
 
   let frame = 0, visible = true, before = 0, birth = 0, lazy = false;
-  const moving = now => Math.abs(want - place) > .002 || Math.abs(wantZoom - zoom) > .004 || (ending && now - began < NEXT * FORM + 200);
+  const moving = now => Math.abs(want - place) > .002 || Math.abs(wantZoom - zoom) > .004 || (place < 1 && now - birth < 9000);
   const tick = now => {
     frame = 0; if (!visible || document.hidden) { before = 0; return; }
     const dt = before ? Math.min(80, now - before) : 16; if (!birth) birth = now; if (before && !calm && now - birth > 2500) { slow = slow * .95 + Math.min(120, now - before) * .05; if (slow > 34 && ratio > .55) { ratio *= .85; slow = 16; } else if (slow > 48) lazy = true; } before = now;
@@ -236,6 +252,6 @@ void main(){
   document.addEventListener('visibilitychange', wake); addEventListener('resize', wake);
   return {
     go(p) { want = p; wake(); }, jump(p) { want = place = p; wake(); }, zoom(on) { wantZoom = on ? 1 : 0; wake(); }, aim(x, y) { aimX = x; aimY = y; },
-    call(name) { ending = name; began = performance.now(); wake(); return calm ? 0 : NEXT * FORM; }, fresh(n) { ending = null; history(n); wake(); }, stamps, wake
+    stamps, wake
   };
 };

@@ -12,16 +12,17 @@
 .home h1,.home h2{font:620 clamp(44px,5.6vw,88px)/.95 var(--sans);font-stretch:112%;letter-spacing:-.035em;color:#fff;text-wrap:balance}
 .home h1{font-size:clamp(50px,6.6vw,104px)}
 .home output{color:var(--gold);font-variant-numeric:tabular-nums}
-.call,.ask-row{display:flex;gap:8px;margin-top:34px}
-.call button,.ask-row button,.call-again{min-height:56px;padding:0 24px;border:1px solid rgba(255,255,255,.34);border-radius:3px;background:rgba(5,5,6,.45);backdrop-filter:blur(10px);color:#fff;font:600 18px var(--sans);cursor:pointer;transition:background .2s,color .2s}
-.call button:hover:enabled,.ask-row button:hover,.call-again:hover{background:#fff;color:#050506}
-.call button[aria-pressed="true"],.ask button[aria-pressed="true"]{background:#fff;color:#050506}.call button:disabled{cursor:default}.call button:disabled:not([aria-pressed="true"]){opacity:.35}
-.call[hidden],.call-again[hidden]{display:none}.call-again{margin-top:34px}
-.home .reply{min-height:1.5em;margin-top:16px;color:#fff;font-size:19px}
+.ask-row{display:flex;gap:8px;margin-top:34px}
+.ask-row button{min-height:56px;padding:0 24px;border:1px solid rgba(255,255,255,.34);border-radius:3px;background:rgba(5,5,6,.45);backdrop-filter:blur(10px);color:#fff;font:600 18px var(--sans);cursor:pointer;transition:background .2s,color .2s}
+.ask-row button:hover{background:#fff;color:#050506}
+.ask button[aria-pressed="true"]{background:#fff;color:#050506}.home .reply{min-height:1.5em;margin-top:16px;color:#fff;font-size:19px}
 .home .go{display:inline-flex;align-items:center;gap:14px;min-height:56px;margin-top:22px;padding:0 22px;border-radius:3px;background:linear-gradient(178deg,#fbe7ab,#e4bd62 46%,#c9973a 54%,#e9c97a);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(90,55,5,.55),0 12px 30px -10px rgba(0,0,0,.8);color:#241804;font:680 18px var(--sans);text-decoration:none}
 .home .go:hover{filter:brightness(1.08)}.home .go small{white-space:nowrap;font-size:15px;font-weight:500;color:#4d3608}
 .home .go.is-done small::before{content:'✓ '}
-.hcta{margin:0}
+.hcta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;margin:0}
+.home .sub{margin-top:18px;color:#fff;font-size:clamp(20px,2vw,27px);line-height:1.3}
+.look{margin-top:22px;padding:16px 0;color:#fff;font-size:18px;text-underline-offset:5px}
+.ember{display:inline-block;width:9px;height:15px;margin-right:9px;border-radius:1px;vertical-align:-2px;background:linear-gradient(#fff0b0,#ff8a1f 45%,#d43a05);box-shadow:0 0 12px 2px rgba(255,110,20,.75)}
 .home .fine{margin-top:16px;color:#b6b7bc;font-size:15px;line-height:1.45}
 .slide{display:block;width:100%;margin-top:30px}.slide span{display:block;color:#fff;font-weight:600;font-size:19px;font-variant-numeric:tabular-nums}
 .slide input{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:none;cursor:grab}
@@ -40,10 +41,10 @@
   .stage::after{background:linear-gradient(transparent 40%,rgba(5,5,6,.72) 62%,rgba(5,5,6,.94) 88%)}
   .stop .panel{justify-content:flex-end;padding:80px 20px calc(86px + env(safe-area-inset-bottom))}.stop .panel>*{max-width:100%}
   .home h1,.home h2{font-size:clamp(38px,11.2vw,72px)}.home h1{font-size:clamp(42px,12.4vw,80px)}
-  .call,.ask-row{width:100%;margin-top:20px}.call button,.ask-row button{flex:1;padding:0 8px}.call-again{margin-top:20px;width:100%}.home .reply{margin-top:10px}
-  .home .go{width:100%;justify-content:space-between;margin-top:12px}.hcta{width:100%}.home .fine{margin-top:12px;font-size:14px}
+  .ask-row{width:100%;margin-top:20px}.ask-row button{flex:1;padding:0 8px}.home .reply{margin-top:10px}
+  .home .go{width:100%;justify-content:space-between;margin-top:12px}.hcta{width:100%}.home .sub{margin-top:10px}.look{margin:0 auto;padding:13px 20px}.home .fine{margin-top:12px;font-size:14px}
   .slide,.write,.clocks{margin-top:16px}.rail{right:2px;top:34%}.rail a{width:26px;height:28px}.rail a::before{width:6px;height:16px}.rail a[aria-current]::before{height:24px}
 }
-@media(max-height:620px){.home h1,.home h2{font-size:36px}.call,.ask-row,.slide,.clocks,.write{margin-top:12px}.stop .panel{padding-top:70px}}
+@media(max-height:620px){.home h1,.home h2{font-size:36px}.ask-row,.slide,.clocks,.write{margin-top:12px}.stop .panel{padding-top:70px}}
 @media(max-width:1000px) and (min-aspect-ratio:1/1){.stop .panel{padding-bottom:84px}}
 @media(max-height:460px){.home .fine{display:none}}
