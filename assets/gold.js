@@ -190,8 +190,8 @@ void main(){
 
   /* ---------- camera ---------- */
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const l = Math.hypot(...a); return [a[0] / l, a[1] / l, a[2] / l]; }, mix = (a, b, t) => a + (b - a) * t, ease = t => { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (6 * t - 15) + 10); };
-  const spots = tall => [
-    { x: (tall ? 12 : 10.6) * STEP, y: tall ? 3.1 : 2.7, d: tall ? 39 : 25, yaw: tall ? .3 : .44, pitch: -.09 },
+  const spots = (tall, as) => [
+    { x: (tall ? 12 : 10.6) * STEP, y: tall ? 3.1 : 2.7, d: tall ? 39 * Math.max(1, .46 / as) : 25 * Math.max(1, 1.56 / as), yaw: tall ? .3 : .44, pitch: -.09 },
     ...bars.map((b, i) => ({ x: b.x, y: b.y + (i === 2 ? .45 : 0), d: tall ? (i === 2 ? 12.4 : 11.2) : (i === 2 ? 10.6 : 9.4), yaw: [.42, -.4, .36, -.44, .3, .5][i], pitch: [-.05, -.1, -.14, -.06, -.08, -.04][i] })),
     { x: (FIRST + 33) * STEP, y: bars[5].y - 1, d: tall ? 46 : 32, yaw: -.62, pitch: -.1 }
   ];
@@ -200,7 +200,7 @@ void main(){
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
     const dpr = Math.min(devicePixelRatio || 1, 2) * ratio, W = Math.round(w * dpr), H = Math.round(h * dpr); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
     const k = calm ? 1 : 1 - Math.exp(-dt / 130); place += (want - place) * k; zoom += (wantZoom - zoom) * (calm ? 1 : 1 - Math.exp(-dt / 320)); px += (aimX - px) * k * .5; py += (aimY - py) * k * .5;
-    const tall = w / h < 1, s = spots(tall), i = Math.max(0, Math.min(s.length - 2, Math.floor(place))), f = calm ? Math.round(place - i) : ease((place - i - .1) / .8), A = s[i], B = s[i + 1], v = n => mix(A[n], B[n], f);
+    const tall = w / h < 1, s = spots(tall, w / h), i = Math.max(0, Math.min(s.length - 2, Math.floor(place))), f = calm ? Math.round(place - i) : ease((place - i - .1) / .8), A = s[i], B = s[i + 1], v = n => mix(A[n], B[n], f);
     const lift = Math.sin(Math.PI * f), wide = zoom * (tall ? 26 : 17);
     const d = v('d') + lift * (tall ? 7 : 5) + wide, breathe = calm ? 0 : Math.sin(now / 4300), yaw = v('yaw') + breathe * .035 + px * .13, pitch = v('pitch') + (calm ? 0 : Math.cos(now / 5700) * .015) + py * .07 + zoom * .08, look = [v('x'), v('y'), .4];
     eye = [look[0] + Math.sin(yaw) * Math.cos(pitch) * d, look[1] + Math.sin(pitch) * d, look[2] + Math.cos(yaw) * Math.cos(pitch) * d];

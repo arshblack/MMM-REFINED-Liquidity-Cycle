@@ -48,3 +48,4 @@
 @media(max-height:620px){.home h1,.home h2{font-size:36px}.ask-row,.slide,.clocks,.write{margin-top:12px}.stop .panel{padding-top:70px}}
 @media(max-width:1000px) and (min-aspect-ratio:1/1){.stop .panel{padding-bottom:84px}}
 @media(max-height:460px){.home .fine{display:none}}
+.stage img{object-position:86% 50%}@media(max-aspect-ratio:1/1){.stage img{object-position:70% 50%}}
