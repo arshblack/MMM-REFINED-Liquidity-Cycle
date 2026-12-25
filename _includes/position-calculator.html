@@ -1,9 +1,8 @@
 <div class="foundation-lab" id="position-calculator" aria-label="Gold and forex position risk calculator">
   <header>
-    <div><small>Position size calculator</small><strong>How much would this trade risk?</strong></div>
+    <div><strong>How much would this trade risk?</strong></div>
     <span>Gold + major currency pairs</span>
   </header>
-  <p class="calculator-intro">Choose a market. Set your risk. See the estimated lot size.</p>
   <div class="calc-grid">
     <label>What are you trading?<select id="instrument"><optgroup label="Gold"><option value="XAUUSD">XAUUSD - Gold</option></optgroup><optgroup label="Major currency pairs"><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option><option>USDCHF</option><option>USDCAD</option><option>AUDUSD</option><option>NZDUSD</option></optgroup><optgroup label="Currency crosses"><option>GBPJPY</option><option>EURGBP</option><option>GBPNZD</option></optgroup></select></label>
     <label>Account currency<select id="accountCurrency"><option>USD</option><option>EUR</option><option>GBP</option><option>PLN</option><option>JPY</option><option>AUD</option><option>CAD</option><option>CHF</option><option>NZD</option></select></label>
@@ -13,7 +12,7 @@
     <label>Entry price<input id="entryPrice" type="number" min="0" step="any" value="4500" aria-describedby="riskStatus"></label>
     <label>Stop price<input id="stopPrice" type="number" min="0" step="any" value="4490" aria-describedby="riskStatus"></label>
   </div>
-  <div class="calc-example"><button type="button" id="loadExample">Load example</button><span>Example prices only. Replace them with your own plan.</span></div>
+  <div class="calc-example"><button type="button" id="loadExample">Load example</button><span>Example prices only.</span></div>
   <p id="riskStatus" class="calc-status" role="status" aria-live="polite">Complete the fields to estimate size.</p>
   <div class="calc-output" aria-live="polite">
     <div><small>Estimated lot</small><strong id="estimatedLot">—</strong></div>
@@ -21,10 +20,13 @@
     <div><small>Your risk budget</small><strong id="riskBudget">—</strong></div>
     <div><small>Entry-to-stop distance</small><strong id="stopDistance">—</strong></div>
   </div>
-  <p id="assumptions" class="calc-detail"></p>
+  <p class="calc-one">An estimate before costs. Confirm it in MT5.</p>
   <p id="conversionNote" class="calc-detail" aria-live="polite"></p>
   <button type="button" id="retryRate" hidden>Retry conversion rate</button>
-  <details class="broker-details"><summary>Broker details / advanced</summary>
+  <details class="small-print"><summary>How this is worked out</summary>
+  <p id="assumptions" class="calc-detail"></p>
+  <p>Estimate before commission, swap and slippage. Reference conversions are daily, not live broker rates. Confirm the projected loss and volume limits in MT5. This does not check margin or funded-account rules. <a href="https://frankfurter.dev/">Reference rate source: Frankfurter</a>.</p></details>
+  <details class="broker-details"><summary>Use my broker's numbers</summary>
     <p>Standard forex lots assume 100,000 units; gold assumes 100 troy ounces. If your broker differs, use its tick size and loss tick value for one lot in your account currency. Switching market or account currency resets this override.</p>
     <label class="broker-toggle"><input type="checkbox" id="brokerOverride"> Use my broker's tick value</label>
     <div class="calc-grid">
@@ -35,6 +37,5 @@
       <label>Broker maximum lot<input id="maxLot" type="number" min="0" step="any" value="100" aria-describedby="riskStatus"></label>
     </div>
   </details>
-  <p class="notice">Estimate before commission, swap and slippage. Reference conversions are daily, not live broker rates. Confirm the projected loss and volume limits in MT5. This does not check margin or funded-account rules. <a href="https://frankfurter.dev/">Reference rate source: Frankfurter</a>.</p>
   <noscript><p>Enable JavaScript to use the calculator. No estimate has been calculated.</p></noscript>
 </div>

@@ -106,7 +106,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeM('pillarModal')});
 function openPillar(k){document.getElementById('pillarBody').innerHTML=pillarData[k];openM('pillarModal')}
 
 /* CHART COLORS for dark */
-const CL={aqua:'#3FE0C5',gold:'#E9C97A',rust:'#E0683F',grid:'rgba(255,255,255,.12)',mut:'#878D9C'};
+const CL={aqua:'#3FE0C5',gold:'#E9C97A',rust:'#F08A63',grid:'rgba(255,255,255,.12)',mut:'#878D9C'};
 
 /* ============ PILLAR DETAIL DATA ============ */
 const pillarData={

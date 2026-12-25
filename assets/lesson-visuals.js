@@ -46,6 +46,7 @@
     });
     reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) stop(); });
     controls.hidden = false;
+    figure.classList.add('one-caption');
     show(4);
   });
 })();

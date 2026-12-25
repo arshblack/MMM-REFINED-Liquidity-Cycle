@@ -6,7 +6,7 @@ description: "Work out a lot size, write a trade plan before you trade, and chec
 styles: [lesson, calculators]
 scripts: [calculators, position-calculator, tools]
 ---
-<header class="pagehead"><h1>Tools</h1><p>What you type stays in this browser.</p></header>
+<header class="hero-art">{% include art.html name="tools" %}<div class="hero-in"><h1>Tools</h1><p>What you type stays in this browser.</p></div></header>
 <div class="tool-list"><a class="b" href="#position-calculator">Lot size</a><a class="b" href="#plan">Trade plan</a><a class="b" href="#more">More tools</a></div>
 
 <section class="tool" aria-label="Position size"><div class="tool-in">
@@ -18,12 +18,12 @@ scripts: [calculators, position-calculator, tools]
   <h2 class="h2" id="plan-title">Write the plan first</h2>
   <p class="lead">Six lines. The second one matters most.</p>
   <form class="plan" id="planForm">
-    <label>What do you see?<small>For example: the H1 chart has been making lower highs.</small><textarea id="planSetup" data-name="Setup" rows="1"></textarea></label>
-    <label class="gate">What would prove you wrong?<small>A price or condition you could check later.</small><textarea id="planInvalid" data-name="Invalidation" rows="1"></textarea></label>
-    <label>Why now?<small>What changed, or what were you waiting for?</small><textarea id="planWhy" data-name="Why now" rows="1"></textarea></label>
-    <label>Which session, and is news due?<small><a href="{{ '/desk/#event-calendar' | relative_url }}">Check the calendar</a> if you're not sure.</small><textarea id="planSession" data-name="Session and news" rows="1"></textarea></label>
-    <label>How much are you risking?<small>The lot size, and the most you accept losing.</small><textarea id="planRisk" data-name="Risk" rows="1"></textarea></label>
-    <label>What's the best reason not to take it?<small>People skip this one most often.</small><textarea id="planStop" data-name="Reason not to" rows="1"></textarea></label>
+    <label>What do you see?<textarea placeholder="For example: the H1 chart has been making lower highs." id="planSetup" data-name="Setup" rows="2"></textarea></label>
+    <label class="gate">What would prove you wrong?<textarea placeholder="A price or condition you could check later." id="planInvalid" data-name="Invalidation" rows="2"></textarea></label>
+    <label>Why now?<textarea placeholder="What changed, or what were you waiting for?" id="planWhy" data-name="Why now" rows="2"></textarea></label>
+    <label>Which session, and is news due?<small><a href="{{ '/desk/#event-calendar' | relative_url }}">Check the calendar</a> if you're not sure.</small><textarea id="planSession" data-name="Session and news" rows="2"></textarea></label>
+    <label>How much are you risking?<textarea placeholder="The lot size, and the most you accept losing." id="planRisk" data-name="Risk" rows="2"></textarea></label>
+    <label>What's the best reason not to take it?<textarea placeholder="People skip this one most often." id="planStop" data-name="Reason not to" rows="2"></textarea></label>
     <p class="plan-state" id="planState" role="status">Not ready yet: nothing says what would prove this idea wrong.</p>
     <div class="plan-act"><button class="b gold" type="button" id="planCopy">Copy the plan</button><button class="b" type="button" id="planClear">Clear</button></div>
     <p class="note" id="planMsg" role="status"></p>
@@ -32,10 +32,10 @@ scripts: [calculators, position-calculator, tools]
 
 <section class="tool" id="more" aria-labelledby="more-title"><div class="tool-in">
   <h2 class="h2" id="more-title">More tools</h2>
-  <div class="rows">
-    <a href="{{ '/desk/#event-calendar' | relative_url }}"><div><strong>Event calendar</strong></div></a>
-    <a href="{{ '/learn/start-here/#pip-lab' | relative_url }}"><div><strong>Pip and price game</strong></div></a>
-    <a href="{{ '/tracker/' | relative_url }}"><div><strong>30-day tracker</strong><em>Needs an email address.</em></div></a>
-    <a href="{{ '/learn/glossary/' | relative_url }}"><div><strong>Glossary</strong></div></a>
+  <div class="rows pics">
+    <a href="{{ '/desk/#event-calendar' | relative_url }}"><img src="{{ '/assets/gold/clock-a.webp' | relative_url }}" alt="" width="1600" height="700" loading="lazy"><div><strong>Event calendar</strong></div></a>
+    <a href="{{ '/learn/start-here/#pip-lab' | relative_url }}"><img src="{{ '/assets/gold/wafers-a.webp' | relative_url }}" alt="" width="1600" height="700" loading="lazy"><div><strong>Pip and price game</strong></div></a>
+    <a href="{{ '/tracker/' | relative_url }}"><img src="{{ '/assets/gold/days-a.webp' | relative_url }}" alt="" width="1600" height="700" loading="lazy"><div><strong>30-day tracker</strong><em>Needs an email address.</em></div></a>
+    <a href="{{ '/learn/glossary/' | relative_url }}"><img src="{{ '/assets/gold/gloss-a.webp' | relative_url }}" alt="" width="1600" height="700" loading="lazy"><div><strong>Glossary</strong></div></a>
   </div>
 </div></section>

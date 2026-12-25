@@ -36,6 +36,17 @@
   const CALL = [/\b(should|shall|can|do|must) i (buy|sell|go long|go short|long|short)\b(?! my (?!gold|trade|position))/, /\b(should|shall|must) i (close|hold|keep) (my|this|the|it)\b(?! account)/, /\b(buy|sell|long|short)( gold)?( or (buy|sell|long|short))?( gold)? (now|today|tomorrow|tonight|this week)\b/, /\bbuy or sell\b/, /^(go )?(long or short|short or long)\b/, /\bwhat will (gold|price|the price|xauusd|it) do\b/, /\b(is )?(it |now )(is )?a good time to trade\b/, /^is (gold|xauusd|the price|it) (going|about) /, /\b(predict|prediction|forecast|price target)\w*\b/, /\b(will|is|gonna|going to)\b.*\b(gold|xauusd|price|it|market)\b.*\b(go up|go down|going up|going down|rise|fall|drop|crash|pump|dump|bullish|bearish|hit|reach)\b.*\b(today|tomorrow|tonight|next|this week|now|soon|2027)\b/, /\bwhere (is|will) (gold|price|xauusd)\b.*\b(go|going|headed|heading)\b/, /\bgood time to (buy|sell|enter|invest)\b(?!.*mean)/, /\b(todays?|give me|any) (a )?(signal|setup|trade|entry|tip)s?\b/, /\bwill (gold|xauusd|the price|price|it) (go|rise|fall|drop|crash|hit|reach|keep)\b/];
   const ABOUT = /\b(sweep|bias|wick|bos|choch|stop loss|lot|break of structure|order block|gap)\b/;
 
+  /* the exact moment of a clock time in another city */
+  function moment(d, t, z) { const g = Date.parse(d + 'T' + t + ':00Z'), p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: z, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(g).map(x => [x.type, +x.value])); return g - (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - g); }
+  const NEWS = [['jobs', /\b(nfp|payrolls?|jobs report|non ?farm)\b/], ['cpi', /\b(cpi|inflation (data|report|release|number))\b/], ['fed', /\b(fomc|fed|federal reserve|powell|rate decision)\b/], ['pce', /\bpce\b/], ['ppi', /\bppi\b/], ['ecb', /\becb\b/], ['boe', /\b(boe|bank of england)\b/]];
+  function dates(q, ev, now) {
+    if (!ev || !/\b(when|next|today|tomorrow|date|dates|this week|upcoming|coming)\b/.test(q)) return null;
+    const hit = NEWS.find(n => n[1].test(q)); if (!hit && !/\b(news|events?|releases?|calendar)\b/.test(q)) return null;
+    const e = ev.dates.map(x => ({ ...x, at: moment(x.d, x.t, x.z) })).find(x => x.at > now && (hit ? x.k === hit[0] : ev.kinds[x.k].big)); if (!e) return null;
+    const say = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(e.at).replace(/,? at /, ', ');
+    return { a: `${hit ? 'The next' : 'The next big one is the'} ${ev.kinds[e.k].name}${hit ? ' is' : ','} on ${say}, your time. Dates can change, so check the calendar on the day.`, u: '/desk/#event-calendar', l: 'Open the calendar', more: ['news', 'moves'] };
+  }
+
   function create(data) {
     const entries = data.answers, byId = Object.fromEntries(entries.map(e => [e.id, e]));
     const shapes = entries.map(e => ({ e, asks: e.ask.map(tokens), said: e.ask.map(a => new Set(clean(a).match(/[a-z0-9]+/g) || [])), all: new Set(e.ask.flatMap(tokens)) }));
@@ -61,14 +72,15 @@
       if (/^(thanks?|thank you|thx|cheers|cool|nice|great|gg)\b/.test(raw) && q.length < 3) return { a: 'Any time. What else?', more: ['start', 'sweep', 'size'] };
       if (!q.length && /^(hi|hey|hello|yo|good (morning|evening))\b/.test(raw)) return { a: 'Hi. Ask me anything about the lessons.', more: ['start', 'sweep', 'size'] };
       if (!ABOUT.test(raw) && !/^(why|how) (is|did|does|has|do)\b|\b(ea|robot|bot|course|software)\b/.test(raw) && CALL.some(r => r.test(raw))) return { a: "I don't call trades, and I can't see where price goes next. Nobody can. I can help you check the news, or write down what would prove your idea wrong.", u: '/desk/#event-calendar', l: "Check today's news", more: ['plan', 'bias', 'moves'] };
-      const made = sums(raw) || clock(raw); if (made) return made;
+      const made = sums(raw) || dates(raw, data.events, Date.now()) || clock(raw); if (made) return made;
       const exact = curated(q, text); if (exact && exact.score === 2) return pack(exact.e);
       if (!q.length && !last) return null;
       if (last && (q.length === 0 || /^(why|how|how come|and|but|so|example|give me an example|what about it|more|tell me more|explain|what do you mean)\b/.test(raw) && q.length < 2)) return { retry: true, q: [...tokens(last), ...q] };
       if (q.every(t => DULL.has(t)) && raw.split(/\s+/).length < 3) return { a: 'Tell me a bit more and I can help. You could ask one of these.', more: ['start', 'moves', 'sessions'], keep: true };
       const name = terms.find(({ names }) => names.some(n => n.length === q.length && n.every(t => has(q, t)))), best = curated(q, text);
+      if (name && best && best.e.id === 'fvgob' && !/lesson|course|when/.test(raw)) best.score = 0;
       if (best && best.score >= .62 && best.cover >= .5) return pack(best.e);
-      if (name) return { a: name.t.p + ' It does not mean: ' + name.t.n.charAt(0).toLowerCase() + name.t.n.slice(1), u: name.t.u || '/learn/glossary/#' + name.t.id, l: name.t.u ? 'Learn more' : 'Glossary', more: [] };
+      if (name) return { a: name.t.p + ' It does not mean: ' + name.t.n.charAt(0).toLowerCase() + name.t.n.slice(1), u: name.t.u || '/learn/glossary/#' + name.t.id, l: name.t.u ? 'Learn more' : 'Glossary', more: [], pic: name.t.id };
       return { q, weak: best && best.score >= .5 && best.cover >= .5 ? pack(best.e) : null };
     }
     function passage(q, list) {

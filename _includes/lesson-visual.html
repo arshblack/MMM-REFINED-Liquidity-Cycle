@@ -2,10 +2,10 @@
 {% assign frame_base = '/assets/lesson-visuals/' | append: include.key | append: '-step-' %}
 {% assign final_frame = frame_base | append: '4.svg' %}
 <figure class="lesson-visual" data-frame-base="{{ frame_base | relative_url }}" data-visual-title="{{ visual.title | escape }}">
-  <div class="lesson-visual__heading"><span>Visual reading</span><strong>{{ visual.title }}</strong></div>
+  <div class="lesson-visual__heading"><strong>{{ visual.title }}</strong></div>
   <img class="lesson-visual__image" src="{{ final_frame | relative_url }}" alt="{{ visual.alt | escape }}" loading="lazy" decoding="async" width="360" height="{{ visual.height }}">
   <figcaption>
-    <span class="lesson-visual__note">Synthetic teaching schematic, not a live chart or trade signal.</span>
+    <span class="lesson-visual__note">Drawn to teach. Not a live chart or a signal.</span>
     <ol class="lesson-visual__steps">
       {% for step in visual.steps %}<li data-step="{{ forloop.index }}">{{ step }}</li>{% endfor %}
     </ol>

@@ -1,4 +1,5 @@
 ---
+art: clock
 permalink: /learn/tracks/time-the-killzone/
 title: "Time the Killzone"
 content_id: RL-KZN-INTRO

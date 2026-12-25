@@ -1,4 +1,5 @@
 ---
+art: ounce
 permalink: /gold-notes/what-is-xauusd/
 title: "What Is XAUUSD?"
 description: "A plain-language guide to the XAUUSD gold quote, spot feeds, broker specifications, and what the symbol does and does not tell a trader."

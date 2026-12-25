@@ -9,7 +9,7 @@ last_reviewed: 2026-09-04
 
 # Six lessons. One hour.
 
-<div class="meter" data-meter hidden><div class="ingots" aria-hidden="true">{% for s in site.data.journey %}<i data-ingot="{{ s.id }}"></i>{% endfor %}</div><p><span data-count></span><button type="button" data-reset hidden>Start over</button></p></div>
+<div class="meter" data-meter hidden><p><span data-count></span><button type="button" data-reset hidden>Start over</button></p></div>
 
 <span id="public-preview-route"></span>
 
@@ -17,13 +17,13 @@ last_reviewed: 2026-09-04
 
 ## Just play {#visual-labs}
 
-<div class="lesson-list">
-<a href="{{ '/learn/tracks/read-structure/h1-bias-before-m15/#labC' | relative_url }}">The same candles, two conclusions</a>
-<a href="{{ '/learn/tracks/hunt-liquidity/what-a-sweep-does-not-prove/#labB' | relative_url }}">What a sweep does not prove</a>
-<a href="{{ '/learn/tracks/hunt-liquidity/sweep-that-isnt/#labA' | relative_url }}">Three ways a sweep fails</a>
-<a href="{{ '/learn/tracks/time-the-killzone/when-london-matters/#labD' | relative_url }}">London and New York clocks</a>
-<a href="{{ '/learn/tracks/master-the-mind/pre-trade-journal/#labE' | relative_url }}">The pre-trade journal</a>
-<a href="{{ '/desk/#labF' | relative_url }}">How research becomes a public record</a>
+<div class="play">
+<a href="{{ '/learn/tracks/read-structure/h1-bias-before-m15/#labC' | relative_url }}"><img src="{{ '/assets/covers/2.jpg' | relative_url }}" alt="" width="1600" height="640" loading="lazy"><span>The same candles, two conclusions</span></a>
+<a href="{{ '/learn/tracks/hunt-liquidity/what-a-sweep-does-not-prove/#labB' | relative_url }}"><img src="{{ '/assets/covers/3.jpg' | relative_url }}" alt="" width="1600" height="640" loading="lazy"><span>What a sweep does not prove</span></a>
+<a href="{{ '/learn/tracks/hunt-liquidity/sweep-that-isnt/#labA' | relative_url }}"><img src="{{ '/assets/covers/4.jpg' | relative_url }}" alt="" width="1600" height="640" loading="lazy"><span>Three ways a sweep fails</span></a>
+<a href="{{ '/learn/tracks/time-the-killzone/when-london-matters/#labD' | relative_url }}"><img src="{{ '/assets/covers/5.jpg' | relative_url }}" alt="" width="1600" height="640" loading="lazy"><span>London and New York clocks</span></a>
+<a href="{{ '/learn/tracks/master-the-mind/pre-trade-journal/#labE' | relative_url }}"><img src="{{ '/assets/covers/6.jpg' | relative_url }}" alt="" width="1600" height="640" loading="lazy"><span>The pre-trade journal</span></a>
+<a href="{{ '/desk/#labF' | relative_url }}"><img src="{{ '/assets/gold/stage3.webp' | relative_url }}" alt="" width="1600" height="640" loading="lazy"><span>How research becomes a public record</span></a>
 </div>
 
 ## Coming next {#tracks}
@@ -31,10 +31,10 @@ last_reviewed: 2026-09-04
 Full track planned for The Matrix member beta.
 
 <div class="learn-grid">
-  <a class="learn-card" href="{{ '/learn/tracks/read-structure/' | relative_url }}"><small>1 of 6 available now</small><strong>Read Structure</strong></a>
-  <a class="learn-card" href="{{ '/learn/tracks/hunt-liquidity/' | relative_url }}"><small>2 of 5 available now</small><strong>Hunt Liquidity</strong></a>
-  <a class="learn-card" href="{{ '/learn/tracks/time-the-killzone/' | relative_url }}"><small>1 of 4 available now</small><strong>Time the Killzone</strong></a>
-  <a class="learn-card" href="{{ '/learn/tracks/master-the-mind/' | relative_url }}"><small>1 of 7 available now</small><strong>Master the Mind</strong></a>
+  <a class="learn-card has-art" href="{{ '/learn/tracks/read-structure/' | relative_url }}"><img src="{{ "/assets/gold/desk-a.webp" | relative_url }}" alt="" width="1600" height="700" loading="lazy"><small>1 of 6 available now</small><strong>Read Structure</strong></a>
+  <a class="learn-card has-art" href="{{ '/learn/tracks/hunt-liquidity/' | relative_url }}"><img src="{{ "/assets/gold/gloss-a.webp" | relative_url }}" alt="" width="1600" height="700" loading="lazy"><small>2 of 5 available now</small><strong>Hunt Liquidity</strong></a>
+  <a class="learn-card has-art" href="{{ '/learn/tracks/time-the-killzone/' | relative_url }}"><img src="{{ "/assets/gold/clock-a.webp" | relative_url }}" alt="" width="1600" height="700" loading="lazy"><small>1 of 4 available now</small><strong>Time the Killzone</strong></a>
+  <a class="learn-card has-art" href="{{ '/learn/tracks/master-the-mind/' | relative_url }}"><img src="{{ "/assets/gold/days-a.webp" | relative_url }}" alt="" width="1600" height="700" loading="lazy"><small>1 of 7 available now</small><strong>Master the Mind</strong></a>
 </div>
 
 <details class="curriculum-disclosure" id="full-22-lesson-map">

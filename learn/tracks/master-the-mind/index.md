@@ -1,4 +1,5 @@
 ---
+art: days
 permalink: /learn/tracks/master-the-mind/
 title: "Master the Mind"
 content_id: RL-MND-INTRO

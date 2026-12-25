@@ -65,7 +65,7 @@ const pages = ['/', '/learn/', '/learn/start-here/', '/learn/glossary/', '/tools
     /* long lesson text folds away, and links into it open it */
     await page.goto(base + '/learn/tracks/hunt-liquidity/sweep-that-isnt/');
     assert.equal(await page.locator('#dtree-sec').isVisible(), false);
-    await page.locator('.full > summary').click();
+    await page.locator('#full-lesson > summary').click();
     assert.ok(await page.locator('#dtree-sec').isVisible());
     await page.goto('about:blank'); await page.goto(base + '/learn/tracks/hunt-liquidity/sweep-that-isnt/#dtree-sec');
     assert.ok(await page.locator('#dtree-sec').isVisible());

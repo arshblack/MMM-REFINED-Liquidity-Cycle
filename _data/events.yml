@@ -1,0 +1,88 @@
+# The big scheduled releases, shown on /desk/ and used by the Ask box. Times are local to the source; the page converts them.
+# Taken from the official schedules on 25 December 2026. Check again if a source announces a change, and add 2028 before December 2027.
+#   US jobs, CPI, PPI: https://www.bls.gov/schedule/2027/home.htm
+#   PCE: https://www.bea.gov/news/schedule/next-year
+#   Fed: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm  (revised: no decision on 27 October, December moved to 17 November)
+#   ECB: https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+#   Bank of England: https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates
+checked: "25 December 2026"
+kinds:
+  jobs: {name: US jobs report, also: "Payrolls, NFP", big: true, area: US}
+  cpi: {name: US inflation, also: CPI, big: true, area: US}
+  fed: {name: Fed rate decision, also: FOMC, big: true, area: US}
+  pce: {name: US spending prices, also: PCE, big: false, area: US}
+  ppi: {name: US producer prices, also: PPI, big: false, area: US}
+  ecb: {name: ECB rate decision, also: Euro, big: false, area: EU}
+  boe: {name: Bank of England decision, also: Pound, big: false, area: UK}
+dates:
+  - {d: "2027-01-08", t: "08:30", z: America/New_York, k: jobs}
+  - {d: "2027-01-13", t: "08:30", z: America/New_York, k: cpi}
+  - {d: "2027-01-14", t: "08:30", z: America/New_York, k: ppi}
+  - {d: "2027-01-27", t: "14:00", z: America/New_York, k: fed}
+  - {d: "2027-01-28", t: "08:30", z: America/New_York, k: pce}
+  - {d: "2027-02-04", t: "12:00", z: Europe/London, k: boe}
+  - {d: "2027-02-04", t: "14:15", z: Europe/Berlin, k: ecb}
+  - {d: "2027-02-05", t: "08:30", z: America/New_York, k: jobs}
+  - {d: "2027-02-11", t: "08:30", z: America/New_York, k: cpi}
+  - {d: "2027-02-12", t: "08:30", z: America/New_York, k: ppi}
+  - {d: "2027-02-25", t: "08:30", z: America/New_York, k: pce}
+  - {d: "2027-03-05", t: "08:30", z: America/New_York, k: jobs}
+  - {d: "2027-03-10", t: "08:30", z: America/New_York, k: cpi}
+  - {d: "2027-03-12", t: "08:30", z: America/New_York, k: ppi}
+  - {d: "2027-03-17", t: "14:00", z: America/New_York, k: fed}
+  - {d: "2027-03-18", t: "12:00", z: Europe/London, k: boe}
+  - {d: "2027-03-18", t: "14:15", z: Europe/Berlin, k: ecb}
+  - {d: "2027-03-31", t: "08:30", z: America/New_York, k: pce}
+  - {d: "2027-04-02", t: "08:30", z: America/New_York, k: jobs}
+  - {d: "2027-04-13", t: "08:30", z: America/New_York, k: cpi}
+  - {d: "2027-04-14", t: "08:30", z: America/New_York, k: ppi}
+  - {d: "2027-04-28", t: "14:00", z: America/New_York, k: fed}
+  - {d: "2027-04-29", t: "08:30", z: America/New_York, k: pce}
+  - {d: "2027-04-29", t: "12:00", z: Europe/London, k: boe}
+  - {d: "2027-04-29", t: "14:15", z: Europe/Berlin, k: ecb}
+  - {d: "2027-05-07", t: "08:30", z: America/New_York, k: jobs}
+  - {d: "2027-05-12", t: "08:30", z: America/New_York, k: cpi}
+  - {d: "2027-05-13", t: "08:30", z: America/New_York, k: ppi}
+  - {d: "2027-05-27", t: "08:30", z: America/New_York, k: pce}
+  - {d: "2027-06-04", t: "08:30", z: America/New_York, k: jobs}
+  - {d: "2027-06-09", t: "14:00", z: America/New_York, k: fed}
+  - {d: "2027-06-10", t: "08:30", z: America/New_York, k: cpi}
+  - {d: "2027-06-10", t: "14:15", z: Europe/Berlin, k: ecb}
+  - {d: "2027-06-11", t: "08:30", z: America/New_York, k: ppi}
+  - {d: "2027-06-17", t: "12:00", z: Europe/London, k: boe}
+  - {d: "2027-06-25", t: "08:30", z: America/New_York, k: pce}
+  - {d: "2027-07-02", t: "08:30", z: America/New_York, k: jobs}
+  - {d: "2027-07-14", t: "08:30", z: America/New_York, k: cpi}
+  - {d: "2027-07-15", t: "08:30", z: America/New_York, k: ppi}
+  - {d: "2027-07-22", t: "14:15", z: Europe/Berlin, k: ecb}
+  - {d: "2027-07-28", t: "14:00", z: America/New_York, k: fed}
+  - {d: "2027-07-29", t: "08:30", z: America/New_York, k: pce}
+  - {d: "2027-07-29", t: "12:00", z: Europe/London, k: boe}
+  - {d: "2027-08-06", t: "08:30", z: America/New_York, k: jobs}
+  - {d: "2027-08-10", t: "08:30", z: America/New_York, k: ppi}
+  - {d: "2027-08-11", t: "08:30", z: America/New_York, k: cpi}
+  - {d: "2027-08-25", t: "08:30", z: America/New_York, k: pce}
+  - {d: "2027-09-03", t: "08:30", z: America/New_York, k: jobs}
+  - {d: "2027-09-09", t: "14:15", z: Europe/Berlin, k: ecb}
+  - {d: "2027-09-10", t: "08:30", z: America/New_York, k: ppi}
+  - {d: "2027-09-14", t: "08:30", z: America/New_York, k: cpi}
+  - {d: "2027-09-15", t: "14:00", z: America/New_York, k: fed}
+  - {d: "2027-09-16", t: "12:00", z: Europe/London, k: boe}
+  - {d: "2027-09-30", t: "08:30", z: America/New_York, k: pce}
+  - {d: "2027-10-08", t: "08:30", z: America/New_York, k: jobs}
+  - {d: "2027-10-14", t: "08:30", z: America/New_York, k: cpi}
+  - {d: "2027-10-15", t: "08:30", z: America/New_York, k: ppi}
+  - {d: "2027-10-28", t: "08:30", z: America/New_York, k: pce}
+  - {d: "2027-10-28", t: "14:15", z: Europe/Berlin, k: ecb}
+  - {d: "2027-11-04", t: "12:00", z: Europe/London, k: boe}
+  - {d: "2027-11-05", t: "08:30", z: America/New_York, k: jobs}
+  - {d: "2027-11-10", t: "08:30", z: America/New_York, k: cpi}
+  - {d: "2027-11-12", t: "08:30", z: America/New_York, k: ppi}
+  - {d: "2027-11-17", t: "14:00", z: America/New_York, k: fed}
+  - {d: "2027-11-24", t: "08:30", z: America/New_York, k: pce}
+  - {d: "2027-12-03", t: "08:30", z: America/New_York, k: jobs}
+  - {d: "2027-12-10", t: "08:30", z: America/New_York, k: cpi}
+  - {d: "2027-12-15", t: "08:30", z: America/New_York, k: ppi}
+  - {d: "2027-12-16", t: "12:00", z: Europe/London, k: boe}
+  - {d: "2027-12-16", t: "14:15", z: Europe/Berlin, k: ecb}
+  - {d: "2027-12-22", t: "08:30", z: America/New_York, k: pce}

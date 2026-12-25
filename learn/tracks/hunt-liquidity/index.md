@@ -1,4 +1,5 @@
 ---
+art: gloss
 permalink: /learn/tracks/hunt-liquidity/
 title: "Hunt Liquidity"
 content_id: RL-LIQ-INTRO

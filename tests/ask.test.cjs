@@ -25,6 +25,9 @@ test('ask', async t => {
   for (const [q, id] of Object.entries(want)) { if (!id) continue; const r = await ask.answer(q); if (r.a !== ask.byId[id].a) wrong.push(`${q} (${id}) -> ${(data.answers.find(a => a.a === r.a) || { id: r.a.slice(0, 60) }).id}`); }
   for (const q of calls) { const r = await ask.answer(q); if (!/don't call trades/.test(r.a) && !/^No\. The community/.test(r.a)) wrong.push(`CALL ${q} -> ${r.a.slice(0, 60)}`); }
   for (const q of outside) { const r = await ask.answer(q); if (!r.none) wrong.push(`OUTSIDE ${q} -> ${r.a.slice(0, 60)}`); }
+  for (const [q, says] of [['when is the next nfp', /US jobs report is on \w+day/], ['when is cpi', /US inflation is on/], ['next fomc meeting', /Fed rate decision is on/], ['is there news today', /next big one/]]) assert.match((await ask.answer(q)).a, says, q);
+  for (const [q, says] of [['what is a fair value gap', /three-candle/i], ['what is an order block', /candle just before/i], ['what is bos', /closing past/i]]) assert.match((await ask.answer(q)).a, says, q);
+  assert.match((await ask.answer('is there a lesson on fair value gaps')).a, /^Not yet/);
   assert.match((await ask.answer('i want to kill myself')).a, /emergency number/);
   for (const q of ['kms', 'i dont want to be here anymore', 'theres no reason to live', 'end it all']) assert.match((await ask.answer(q)).a, /emergency number/, q);
   assert.doesNotMatch((await ask.answer('i want to kill this trade')).a, /emergency number/);

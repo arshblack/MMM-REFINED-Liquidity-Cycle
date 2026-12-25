@@ -52,6 +52,19 @@
   const full = document.createElement('details'); full.className = 'full'; full.id = 'full-lesson';
   const bar = document.createElement('summary'), mins = document.createElement('small'); bar.append('Read the full lesson'); mins.textContent = article.dataset.minutes + ' min'; bar.append(mins); full.append(bar);
   body.filter(n => !front.includes(n) && !after.includes(n)).forEach(n => full.append(n));
+  /* the risk note keeps one plain line in view; the whole note is one tap away */
+  const quizPart = part(/^knowledge check/i), riskPart = part(/^risk note/i);
+  if (riskPart.length) {
+    const risk = document.createElement('details'); risk.className = 'full risk'; risk.id = 'risk'; const s = document.createElement('summary'); s.append('Risk note'); risk.append(s, ...riskPart.slice(1)); riskPart[0].remove();
+    const line = document.createElement('p'); line.className = 'risk-line'; line.textContent = 'Education, not advice. You can lose more than you meant to risk.';
+    after.splice(0, after.length, ...quizPart, line, risk);
+  }
+  /* labs: keep the headline of each note, fold the rest with the observations */
+  article.querySelectorAll('.learning-lab').forEach(lab => {
+    const note = lab.querySelector('.honest'), more = lab.querySelector('details.static-readings'), lead = note && note.querySelector('b,strong');
+    if (!more) return; more.querySelector('summary').textContent = 'More about this';
+    if (lead && note.textContent.trim().length > lead.textContent.trim().length + 30) { const whole = document.createElement('p'); whole.innerHTML = note.innerHTML; more.querySelector('summary').after(whole); note.replaceChildren(lead); }
+  });
   finish.before(...front, full, ...after);
   const reveal = () => { const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && full.contains(t)) { full.open = true; t.scrollIntoView(); } };
   addEventListener('hashchange', reveal); reveal();

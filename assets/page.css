@@ -1,5 +1,5 @@
 /* Homepage, Tools, Glossary, Gold Desk and Method pages. */
-:root{--bg:#070708;--bg2:#0c0c0e;--surf:#131316;--surf2:#1e1e1f;--surf3:#282829;--line:rgba(233,201,122,.2);--line2:rgba(255,255,255,.1);--line3:rgba(63,224,197,.25);--gold:#E9C97A;--goldd:#C9A227;--goldl:#F4E3B0;--aqua:#3FE0C5;--aquad:#1FB89E;--aqual:#86F2DF;--ink:#F3F2EC;--ink2:#C9CCD4;--mut:#9AA0AE;--mut2:#8B91A1;--rs:#E98A66;--display:'Archivo',system-ui,sans-serif;--sans:'Archivo',system-ui,sans-serif;--mono:'Archivo',system-ui,sans-serif}
+:root{--bg:#1a1816;--bg2:#1c1a17;--surf:#23201c;--surf2:#2d2a25;--surf3:#38342e;--line:rgba(233,201,122,.2);--line2:rgba(255,255,255,.1);--line3:rgba(63,224,197,.25);--gold:#E9C97A;--goldd:#C9A227;--goldl:#F4E3B0;--aqua:#3FE0C5;--aquad:#1FB89E;--aqual:#86F2DF;--ink:#F3F2EC;--ink2:#C9CCD4;--mut:#9AA0AE;--mut2:#8B91A1;--rs:#E98A66;--display:'Archivo',system-ui,sans-serif;--sans:'Archivo',system-ui,sans-serif;--mono:'Archivo',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body.pg{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
@@ -20,9 +20,7 @@ body.pg{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-web
 .pagehead h1{font-size:clamp(40px,6vw,66px);line-height:1}
 .pagehead p{color:var(--ink2);max-width:60ch;margin-top:16px;font-size:18px}
 
-.meter{margin-top:28px}.ingots{display:flex;gap:5px;max-width:430px}.ingots i{flex:1;height:34px;clip-path:polygon(13% 0,87% 0,100% 100%,0 100%);background:linear-gradient(#323233 0 30%,#1d1d1e 31%,#141415);transition:background .4s}
-.ingots i.is-done{background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%),linear-gradient(#fff0bd 0,#f0cf7c 28%,#a9781f 31%,#dcb052 70%,#8d6117)}
-.meter p{margin-top:10px;font-size:15px;color:var(--ink2)}
+.meter{margin-top:28px}.meter p{margin-top:10px;font-size:15px;color:var(--ink2)}
 .meter button{margin-left:8px;border:0;background:none;color:var(--mut);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 0}
 .start-path{list-style:none;display:block;margin:0;padding:0}
 .start-path li{border-bottom:1px solid var(--line2)}.start-path li:first-child{border-top:1px solid var(--line2)}

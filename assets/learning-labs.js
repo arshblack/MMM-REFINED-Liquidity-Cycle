@@ -208,6 +208,7 @@ function renderF(){
       Array.prototype.forEach.call(host.children,function(c){c.setAttribute('aria-pressed','false');});
       b.setAttribute('aria-pressed','true');
       document.getElementById('Fx').textContent=s.x;
+      var pics=document.querySelectorAll('#Fcast img');Array.prototype.forEach.call(pics,function(p,n){p.classList.toggle('on',n===i);});
     });
     host.appendChild(b);
   });

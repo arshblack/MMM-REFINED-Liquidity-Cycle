@@ -1,4 +1,5 @@
 ---
+art: cradle
 permalink: /gold-notes/what-moves-gold/
 title: "What Moves Gold?"
 description: "A practical guide to the dollar, real yields, uncertainty, positioning, news, and volume when reading XAUUSD."

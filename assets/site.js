@@ -17,12 +17,37 @@
     addEventListener('scroll', paint, { passive: true }); paint();
   }
 
+  /* two real lightings of the same gold: the lamp follows the pointer, otherwise it drifts */
+  const lit = $$('.art .lit');
+  if (lit.length && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    let idle; addEventListener('pointermove', e => {
+      const v = Math.max(0, Math.min(1, e.clientX / innerWidth * 1.3 - .15)).toFixed(2);
+      lit.forEach(i => { i.classList.add('held'); i.style.opacity = v; });
+      clearTimeout(idle); idle = setTimeout(() => lit.forEach(i => { i.classList.remove('held'); i.style.opacity = ''; }), 6000);
+    }, { passive: true });
+  }
+
   /* lesson progress: stored only in this browser */
   const KEY = 'rl-lessons-done';
   const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
   let done = load();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { /* private mode: progress lasts for this page only */ } };
+  /* a finished lesson fills its mould: poured, then set. Bars already seen cast stay still. */
+  const SEEN = 'rl-bars-cast';
+  const inView = (el, go) => { if (!('IntersectionObserver' in window)) return go(); const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.disconnect(); go(); } }, { threshold: .5 }); o.observe(el); };
+  function castBars() {
+    const moulds = $$('.mould[data-ingot]'); if (!moulds.length) return;
+    let seen = []; try { seen = JSON.parse(localStorage.getItem(SEEN)) || []; } catch (e) { /* show them set */ }
+    let wait = 0;
+    moulds.forEach(m => {
+      const on = done.includes(m.dataset.ingot), fresh = on && !seen.includes(m.dataset.ingot);
+      m.classList.toggle('is-done', on); if (!on) m.classList.remove('is-cast');
+      if (fresh) { m.style.setProperty('--wait', .25 + wait++ * .5 + 's'); m.classList.add('is-new'); inView(m, () => m.classList.replace('is-new', 'is-cast')); }
+    });
+    try { localStorage.setItem(SEEN, JSON.stringify(done)); } catch (e) { /* private mode */ }
+  }
   function showProgress() {
+    castBars();
     $$('.lesson-dots [data-lesson]').forEach(i => i.classList.toggle('is-done', done.includes(i.dataset.lesson)));
     $$('[data-done]').forEach(b => { const on = done.includes(b.dataset.done); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '✓ Done. Tap to undo' : 'Mark lesson as done'; });
     $$('.start-path').forEach(list => {
@@ -32,11 +57,11 @@
       items.forEach((a, i) => {
         const on = done.includes(a.dataset.lesson); if (on) count++;
         a.classList.toggle('is-done', on); a.classList.toggle('is-next', count > 0 && a === next);
-        $('.n', a).textContent = on ? '✓' : i + 1;
+        $('.n', a).textContent = i + 1;
         $('.t', a).textContent = on ? 'Done' : a.dataset.minutes + ' min';
       });
       $$('[data-meter]').forEach(m => {
-        m.hidden = false; $$('[data-ingot]', m).forEach(i => i.classList.toggle('is-done', done.includes(i.dataset.ingot)));
+        m.hidden = false;
         $('[data-count]', m).textContent = count === 0 ? 'Finish a lesson to cast your first gold bar.' : count === items.length ? 'All ' + count + ' bars cast. You finished the path.' : count + ' of ' + items.length + ' lessons done.';
         $('[data-reset]', m).hidden = count === 0;
       });
@@ -56,13 +81,19 @@
   /* knowledge checks: let the reader answer before seeing the answer */
   const check = $$('article > h2, article > .full > h2').find(h => /^knowledge check/i.test(h.textContent.trim()));
   if (check) {
-    let box = null;
-    for (let n = check.nextElementSibling; n && !/^(H2|HR)$/.test(n.tagName);) {
+    let box = null, card = null; const deck = document.createElement('div'); deck.className = 'quizcards'; check.after(deck);
+    for (let n = deck.nextElementSibling; n && !/^(H2|HR)$/.test(n.tagName);) {
       const next = n.nextElementSibling;
       const isQuestion = n.tagName === 'P' && n.firstElementChild && n.firstElementChild.tagName === 'STRONG' && /^\d+\./.test(n.textContent.trim());
-      if (isQuestion) { box = document.createElement('details'); box.className = 'answer'; const s = document.createElement('summary'); s.textContent = 'Show the answer'; box.append(s); n.after(box); }
+      if (isQuestion) { card = document.createElement('div'); card.className = 'qcard'; deck.append(card); card.append(n); box = document.createElement('details'); box.className = 'answer'; const s = document.createElement('summary'); s.textContent = 'Show the answer'; box.append(s); n.after(box); }
       else if (box) box.append(n);
       n = next;
+    }
+    const cards = [...deck.children];
+    if (cards.length > 1) {
+      let at = 0; const step = document.createElement('div'); step.className = 'qstep'; const count = document.createElement('span'), go = document.createElement('button'); go.type = 'button'; step.append(count, go); deck.append(step);
+      const turn = () => { cards.forEach((c, i) => { c.hidden = i !== at; }); count.textContent = 'Question ' + (at + 1) + ' of ' + cards.length; go.textContent = at + 1 < cards.length ? 'Next question' : 'Start again'; };
+      go.addEventListener('click', () => { at = (at + 1) % cards.length; turn(); const s = $('summary', cards[at]); if (s) s.focus({ preventScroll: true }); }); turn();
     }
   }
 
@@ -75,7 +106,7 @@
 
   function openTerm(t) {
     if (finder.open) finder.close();
-    $('#termTitle').textContent = t.t; $('#termPlain').textContent = t.p; $('#termNot').textContent = t.n;
+    $('#termTitle').textContent = t.t; $('#termPic').setAttribute('href', '/assets/glyphs.svg#' + t.id); $('#termPlain').textContent = t.p; $('#termNot').textContent = t.n;
     const link = $('#termLink'); link.href = t.u && t.u.split('#')[0] !== here ? t.u : '/learn/glossary/#' + t.id;
     link.textContent = link.pathname === '/learn/glossary/' ? 'See the glossary' : 'Learn more';
     sheet.showModal();
@@ -85,8 +116,10 @@
   const row = (title, sub, act) => { const el = make(typeof act === 'string' ? 'a' : 'button'); if (typeof act === 'string') { el.href = act; el.addEventListener('click', () => finder.close()); } else { el.type = 'button'; el.className = 'hit'; el.addEventListener('click', act); } el.append(title, make('small', '', sub)); return el; };
   const label = text => make('p', '', text);
   const oops = () => results.replaceChildren(label('That could not load. Check your connection and try again.'));
-  let brain, read, last = '', turn = 0;
-  const think = data => { if (!brain && window.RLAsk) { brain = RLAsk.create(data); read = RLAsk.reader(data); } return brain; };
+  let brain, read, data0, last = '', turn = 0;
+  const think = data => { if (!brain && window.RLAsk) { data0 = data; brain = RLAsk.create(data); read = RLAsk.reader(data); } return brain; };
+  const PIC = { stop: 'stop-loss', slippage: 'stop-loss', h1m15: 'timeframes', pool: 'liquidity-pool', sessions: 'session', volume: 'tick-volume', breakeven: 'break-even', prove: 'sweep', breakout: 'bos', tick: 'pip', lotrisk: 'lot', size: 'lot', dst: 'killzone', signals: 'research-execution', tp: 'r', range: 'expiry', countertrend: 'choch' };
+  const picture = r => { const found = Object.values(brain.byId).find(e => e.a === r.a), id = r.pic || (found && (PIC[found.id] || found.id)); if (!id || !data0.terms.some(t => t.id === id)) return null; const box = document.createElement('div'); box.className = 'ask-pic'; box.innerHTML = '<svg class="glyph" viewBox="0 0 120 72" aria-hidden="true"><use href="/assets/glyphs.svg#' + id + '"/></svg>'; return box; };
   const chips = ids => { const box = make('div', 'asks'); ids.forEach(id => { const e = brain.byId[id]; if (!e) return; const b = make('button', '', e.ask[0]); b.type = 'button'; b.addEventListener('click', () => ask(e.ask[0])); box.append(b); }); return box; };
   function find(data, q) {
     const words = q.split(/\s+/);
@@ -120,7 +153,7 @@
     const box = make('div', 'pour' + (r.none || r.calm ? ' is-steel' : '')), reply = make('p', 'ask-reply');
     if (r.calm) reply.textContent = r.a; else r.a.split(' ').forEach((w, i) => { const s = make('span', '', w); s.style.setProperty('--i', Math.min(i, 60)); reply.append(s, ' '); });
     if (r.quote) reply.classList.add('is-quote');
-    box.append(make('p', 'ask-said', text), make('i', 'ask-bar'), reply);
+    const pic = picture(r); box.append(make('p', 'ask-said', text), make('i', 'ask-bar'), ...(pic ? [pic] : []), reply);
     if (r.u) { const a = make('a', 'ask-src', r.quote ? 'From “' + r.l + '”' : r.l); a.href = r.u; if (/^https/.test(r.u)) { a.target = '_blank'; a.rel = 'noopener'; } else a.addEventListener('click', () => finder.close()); box.append(a); }
     results.replaceChildren(box, chips(r.more)); results.scrollTop = 0;
     if (matchMedia('(pointer:coarse)').matches) { reply.tabIndex = -1; reply.focus({ preventScroll: true }); } else input.focus();

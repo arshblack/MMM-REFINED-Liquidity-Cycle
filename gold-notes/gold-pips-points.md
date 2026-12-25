@@ -1,4 +1,5 @@
 ---
+art: wafers
 permalink: /gold-notes/gold-pips-points/
 title: "Gold Pips, Points, and Dollars"
 description: "Why XAUUSD traders disagree about pip counts, how to state a gold move clearly, and how tick size and tick value affect risk."

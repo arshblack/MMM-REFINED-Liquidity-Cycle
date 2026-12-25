@@ -24,17 +24,17 @@
   "educationalLevel":{{ page.level | default: "All levels" | jsonify }},
   "url":{{ page.url | absolute_url | jsonify }}
 }</script>
-<link rel="stylesheet" href="{{ '/assets/lesson.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/learning-labs.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/lesson-visuals.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/pip-game.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/calculators.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/lesson.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/learning-labs.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/lesson-visuals.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/pip-game.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/calculators.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% include site-head.html %}
 </head>
 <body>
 {% include site-nav.html %}
 <div class="read-progress" aria-hidden="true"></div>
-{% assign cover = 0 %}{% for s in site.data.journey %}{% if s.url == page.url %}{% assign cover = forloop.index %}{% endif %}{% endfor %}{% if page.permalink == '/learn/' %}{% assign cover = 7 %}{% endif %}{% if cover > 0 %}<div class="cover"><img src="{{ '/assets/covers/' | append: cover | append: '.jpg' | relative_url }}" alt="" width="1600" height="640"></div>{% endif %}
+{% assign cover = 0 %}{% for s in site.data.journey %}{% if s.url == page.url %}{% assign cover = forloop.index %}{% endif %}{% endfor %}{% if page.permalink == '/learn/' %}{% assign cover = 7 %}{% endif %}{% if cover > 0 %}<div class="cover"><img src="{{ '/assets/covers/' | append: cover | append: '.jpg' | relative_url }}" alt="" width="1600" height="640"></div>{% elsif page.art %}<div class="cover gold-cover">{% include art.html name=page.art %}</div>{% endif %}
 <main class="w shell" id="content">
   <article{% if cover > 0 and cover < 7 %} data-minutes="{{ page.reading_time }}" data-compact{% elsif cover == 0 %} data-track{% endif %}>
     {% assign step_no = 0 %}{% for s in site.data.journey %}{% if s.url == page.url %}{% assign step_no = forloop.index %}{% assign step = s %}{% endif %}{% endfor %}
@@ -45,6 +45,7 @@
     <details class="lesson-outline" id="lessonOutline" hidden><summary>In this lesson</summary><ol></ol></details>
     {% if step_no > 0 %}{% capture plain %}</h1><section class="quick" aria-label="The short version"><ul>{% for line in step.plain %}<li>{{ line }}</li>{% endfor %}</ul></section>{% endcapture %}{{ content | replace_first: '</h1>', plain }}{% else %}{{ content }}{% endif %}
     {% if step_no > 0 %}<section class="finish" aria-label="Finish this lesson">
+      <i class="mould needs-js" style="--k:{{ step_no | minus: 1 }}" data-ingot="{{ step.id }}" aria-hidden="true"></i>
       <button type="button" class="needs-js" data-done="{{ step.id }}" aria-pressed="false">Mark lesson as done</button>
       {% assign next_step = site.data.journey[step_no] %}{% if next_step %}<a href="{{ next_step.url | relative_url }}"><small>Next · {{ next_step.minutes }} min</small>{{ next_step.title }} →</a>{% else %}<a href="{{ '/tools/#plan' | relative_url }}"><small>That was the last lesson</small>Write your first plan →</a>{% endif %}
     </section>{% endif %}
@@ -71,11 +72,11 @@
   </article>
 </main>
 {% include site-footer.html %}
-<script src="{{ '/assets/calculators.js' | relative_url }}" defer></script>
-<script src="{{ '/assets/position-calculator.js' | relative_url }}" defer></script>
-<script src="{{ '/assets/learning-labs.js' | relative_url }}" defer></script>
-<script src="{{ '/assets/lesson-visuals.js' | relative_url }}" defer></script>
-<script src="{{ '/assets/lesson-outline.js' | relative_url }}" defer></script>
-<script src="{{ '/assets/pip-game.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/calculators.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/position-calculator.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/learning-labs.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/lesson-visuals.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/lesson-outline.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/pip-game.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

@@ -30,11 +30,14 @@
   }
   const find = document.getElementById('glossaryFind');
   if (find) {
-    const rows = [...document.querySelectorAll('.gl dl>div')], none = document.getElementById('glossaryNone');
+    const rows = [...document.querySelectorAll('.word')], none = document.getElementById('glossaryNone');
+    const openHash = () => { const w = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (w && w.matches('.word')) { w.open = true; requestAnimationFrame(() => w.scrollIntoView({ block: 'start' })); } };
+    addEventListener('hashchange', openHash); openHash();
+    rows.forEach(r => r.addEventListener('toggle', () => { if (r.open) rows.forEach(o => { if (o !== r) o.open = false; }); }));
     find.addEventListener('input', () => {
       const q = find.value.trim().toLowerCase();
       rows.forEach(r => { r.hidden = !r.textContent.toLowerCase().includes(q); });
-      document.querySelectorAll('.gl section').forEach(s => { s.hidden = !s.querySelector('dl>div:not([hidden])'); });
+      document.querySelectorAll('.gl section').forEach(s => { s.hidden = !s.querySelector('.word:not([hidden])'); });
       none.hidden = rows.some(r => !r.hidden);
     });
   }

@@ -3,5 +3,6 @@ layout: null
 permalink: /search.json
 ---
 {"pages":[{% for p in site.data.journey %}{"t":{{ p.title | jsonify }},"u":{{ p.url | relative_url | jsonify }},"k":"Lesson {{ forloop.index }}","x":{{ p.lesson | append: ' ' | append: p.about | jsonify }}},{% endfor %}{% for p in site.data.pages %}{"t":{{ p.title | jsonify }},"u":{{ p.url | relative_url | jsonify }},"k":{{ p.kind | jsonify }},"x":{{ p.text | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
+"events":{{ site.data.events | jsonify }},
 "answers":[{% for a in site.data.answers %}{{ a | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}],
 "terms":[{% for g in site.data.glossary %}{"id":{{ g.id | jsonify }},"t":{{ g.term | jsonify }},"p":{{ g.plain | jsonify }},"n":{{ g.not | jsonify }},"m":{{ g.match | jsonify }}{% if g.url %},"u":{{ g.url | relative_url | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]}

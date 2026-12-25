@@ -1,4 +1,5 @@
 ---
+art: desk
 permalink: /learn/tracks/read-structure/
 title: "Read Structure"
 content_id: RL-STR-INTRO

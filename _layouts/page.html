@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="preload" href="{{ '/assets/fonts/archivo.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-{% for s in page.styles %}{% unless s == "home" %}<link rel="stylesheet" href="{{ '/assets/' | append: s | append: '.css' | relative_url }}">
+{% for s in page.styles %}{% unless s == "home" %}<link rel="stylesheet" href="{{ '/assets/' | append: s | append: '.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% endunless %}{% endfor %}<link rel="stylesheet" href="{{ '/assets/page.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% if page.body_class == "home" %}<link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
 {% include site-head.html %}
