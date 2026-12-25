@@ -49,6 +49,7 @@
       {% assign next_step = site.data.journey[step_no] %}{% if next_step %}<a href="{{ next_step.url | relative_url }}"><small>Next · {{ next_step.minutes }} min</small>{{ next_step.title }} →</a>{% else %}<a href="{{ '/tools/#plan' | relative_url }}"><small>That was the last lesson</small>Write your first plan →</a>{% endif %}
     </section>{% endif %}
     {% unless page.permalink == '/learn/' %}
+    <button class="ask-here needs-js" type="button" data-open-search>Something unclear? <b>Ask</b></button>
     <div class="author-signoff" aria-label="About the author">
       <div class="author-mark" aria-hidden="true">AP</div>
       <div class="author-copy"><small>Authored by</small><strong>{{ site.author.name }}</strong></div>

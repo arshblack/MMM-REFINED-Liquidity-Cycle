@@ -41,7 +41,7 @@ const pages = ['/', '/learn/', '/learn/start-here/', '/learn/glossary/', '/tools
     /* homepage: tools at each stop, progress, plan hand-over */
     await page.goto(base + '/');
     assert.equal(await page.locator('h1').textContent(), 'Learn to read gold.');
-    assert.equal(await page.locator('.look').getAttribute('href'), '#start');
+    assert.equal(await page.locator('a.look').getAttribute('href'), '#start');
     await page.locator('#lot').fill('0.5');
     assert.equal(await page.locator('#lotMoney').textContent(), '$50');
     await page.locator('#stop-4 .ask button').first().click();
@@ -77,7 +77,13 @@ const pages = ['/', '/learn/', '/learn/start-here/', '/learn/glossary/', '/tools
     await page.locator('#termSheet button').click();
     await page.keyboard.press('/');
     await page.locator('#finderInput').fill('zzzz');
-    await page.getByText('Nothing found').waitFor();
+    await page.getByText('Press Ask for an answer').waitFor();
+    await page.locator('#finderInput').fill('whats a sweep?'); await page.keyboard.press('Enter');
+    await page.locator('.ask-reply', { hasText: 'Three checks: wick, close, follow-through' }).waitFor();
+    await page.locator('.asks button').first().click();
+    await page.locator('.ask-reply', { hasText: 'The close.' }).waitFor();
+    await page.locator('#finderInput').fill('who won the world cup'); await page.keyboard.press('Enter');
+    await page.locator('.pour.is-steel', { hasText: "isn't in the lessons yet" }).waitFor();
     await page.keyboard.press('Escape');
 
     await page.goto(base + '/learn/tracks/hunt-liquidity/what-a-sweep-does-not-prove/');

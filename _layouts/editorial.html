@@ -53,7 +53,8 @@
     </aside>
     <article class="article-body" data-minutes="{{ page.reading_time }}">
       {{ content }}
-      <div class="author-signoff" aria-label="About the author"><div class="author-mark" aria-hidden="true">AP</div><div class="author-copy"><small>Written by</small><strong>{{ site.author.name }}</strong></div><div class="author-review">Reviewed<br>{{ page.updated | default: page.published }}</div></div>
+      <button class="ask-here needs-js" type="button" data-open-search>Something unclear? <b>Ask</b></button>
+    <div class="author-signoff" aria-label="About the author"><div class="author-mark" aria-hidden="true">AP</div><div class="author-copy"><small>Written by</small><strong>{{ site.author.name }}</strong></div><div class="author-review">Reviewed<br>{{ page.updated | default: page.published }}</div></div>
       <div class="article-next">
         <div><small>Next step</small><strong>{{ page.lesson_title }}</strong></div>
         <a href="{{ page.lesson_url | relative_url }}">Open lesson →</a>

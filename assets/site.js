@@ -81,29 +81,53 @@
     sheet.showModal();
   }
   const input = $('#finderInput'), results = $('#finderResults');
-  const row = (title, sub, act) => { const el = document.createElement(typeof act === 'string' ? 'a' : 'button'); if (typeof act === 'string') el.href = act; else { el.type = 'button'; el.className = 'hit'; el.addEventListener('click', act); } el.append(title); const s = document.createElement('small'); s.textContent = sub; el.append(s); return el; };
-  const label = text => { const p = document.createElement('p'); p.textContent = text; return p; };
-  async function search() {
-    const q = input.value.trim().toLowerCase();
-    let data; try { data = await getIndex(); } catch (e) { results.replaceChildren(label('Search could not load. Check your connection and try again.')); return; }
-    if (q !== input.value.trim().toLowerCase()) return;
-    if (!q) {
-      const pick = ['/learn/start-here/', '/tools/#position-calculator', '/desk/#event-calendar', '/learn/glossary/'];
-      results.replaceChildren(label('People often look for'), ...pick.map(u => data.pages.find(p => p.u === u)).filter(Boolean).map(p => row(p.t, p.k, p.u))); return;
-    }
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const row = (title, sub, act) => { const el = make(typeof act === 'string' ? 'a' : 'button'); if (typeof act === 'string') { el.href = act; el.addEventListener('click', () => finder.close()); } else { el.type = 'button'; el.className = 'hit'; el.addEventListener('click', act); } el.append(title, make('small', '', sub)); return el; };
+  const label = text => make('p', '', text);
+  const oops = () => results.replaceChildren(label('That could not load. Check your connection and try again.'));
+  let brain, read, last = '', turn = 0;
+  const think = data => { if (!brain && window.RLAsk) { brain = RLAsk.create(data); read = RLAsk.reader(data); } return brain; };
+  const chips = ids => { const box = make('div', 'asks'); ids.forEach(id => { const e = brain.byId[id]; if (!e) return; const b = make('button', '', e.ask[0]); b.type = 'button'; b.addEventListener('click', () => ask(e.ask[0])); box.append(b); }); return box; };
+  function find(data, q) {
     const words = q.split(/\s+/);
     const rank = (title, text) => { const t = title.toLowerCase(), all = t + ' ' + text.toLowerCase(); return !words.every(w => all.includes(w)) ? 0 : t.startsWith(q) ? 4 : t.includes(q) ? 3 : words.every(w => t.includes(w)) ? 2 : 1; };
     const hits = (list, f) => list.map(x => [f(x), x]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
-    const terms = hits(data.terms, t => rank(t.t + ' ' + t.m.join(' '), t.p)).slice(0, 5), pages = hits(data.pages, p => rank(p.t, p.x)).slice(0, 8);
-    const out = [];
-    if (terms.length) out.push(label('Words'), ...terms.map(t => row(t.t, t.p, () => openTerm(t))));
-    if (pages.length) out.push(label('Pages and tools'), ...pages.map(p => { const a = row(p.t, p.k, p.u); a.addEventListener('click', () => finder.close()); return a; }));
-    results.replaceChildren(...(out.length ? out : [label('Nothing found for “' + input.value.trim() + '”. Try a shorter word, or ask in the Telegram community.')]));
+    return { terms: hits(data.terms, t => rank(t.t + ' ' + t.m.join(' '), t.p)).slice(0, 5), pages: hits(data.pages, p => rank(p.t, p.x)).slice(0, 8) };
   }
-  const openSearch = () => { if (sheet.open) sheet.close(); input.value = ''; finder.showModal(); input.focus(); search(); };
+
+  /* typing: matching words and pages. Enter or Ask: an answer. */
+  async function search() {
+    const mine = ++turn, q = input.value.trim().toLowerCase();
+    let data; try { data = await getIndex(); } catch (e) { if (mine === turn) oops(); return; }
+    if (mine !== turn || !think(data)) return;
+    if (!q) {
+      const local = data.answers.filter(a => a.u.split('#')[0] === here && here !== '/' && here !== '/learn/').slice(0, 4).map(a => a.id);
+      results.replaceChildren(label('Ask in your own words. Answers come from the lessons, and what you type stays on your device.'), chips(local.length > 1 ? local : ['start', 'sweep', 'size', 'sessions'])); return;
+    }
+    const { terms, pages } = find(data, q), out = [];
+    if (terms.length) out.push(label('Words'), ...terms.map(t => row(t.t, t.p, () => openTerm(t))));
+    if (pages.length) out.push(label('Pages and tools'), ...pages.map(p => row(p.t, p.k, p.u)));
+    results.replaceChildren(...(out.length ? out : [label('Press Ask for an answer.')]));
+  }
+  async function ask(text) {
+    text = text.trim(); if (!text) { input.focus(); return; }
+    const mine = ++turn; input.value = '';
+    if (matchMedia('(pointer:coarse)').matches) input.blur();
+    let data, r; const wait = setTimeout(() => { if (mine === turn) results.replaceChildren(label('Looking through the lessons…')); }, 250);
+    try { data = await getIndex(); if (!think(data)) throw new Error('ask'); r = await brain.answer(text, last, read); } catch (e) { clearTimeout(wait); if (mine === turn) oops(); return; }
+    clearTimeout(wait); if (mine !== turn) return;
+    if (!r.none && !r.keep) last = text;
+    const box = make('div', 'pour' + (r.none || r.calm ? ' is-steel' : '')), reply = make('p', 'ask-reply');
+    if (r.calm) reply.textContent = r.a; else r.a.split(' ').forEach((w, i) => { const s = make('span', '', w); s.style.setProperty('--i', Math.min(i, 60)); reply.append(s, ' '); });
+    if (r.quote) reply.classList.add('is-quote');
+    box.append(make('p', 'ask-said', text), make('i', 'ask-bar'), reply);
+    if (r.u) { const a = make('a', 'ask-src', r.quote ? 'From “' + r.l + '”' : r.l); a.href = r.u; if (/^https/.test(r.u)) { a.target = '_blank'; a.rel = 'noopener'; } else a.addEventListener('click', () => finder.close()); box.append(a); }
+    results.replaceChildren(box, chips(r.more)); results.scrollTop = 0;
+  }
+  const openSearch = () => { if (sheet.open) sheet.close(); input.value = ''; last = ''; finder.showModal(); input.focus(); search(); };
   $$('[data-open-search]').forEach(b => b.addEventListener('click', openSearch));
   input.addEventListener('input', search);
-  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const f = $('a,.hit', results); if (f) f.click(); } });
+  $('#finderForm').addEventListener('submit', e => { if (e.submitter && e.submitter.value === 'close') return; e.preventDefault(); ask(input.value); });
   addEventListener('keydown', e => { if (e.key === '/' && !finder.open && !sheet.open && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); } });
 
   /* first use of each term in a lesson or note becomes tappable */

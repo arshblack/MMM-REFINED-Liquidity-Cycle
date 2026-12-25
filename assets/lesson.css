@@ -175,7 +175,7 @@ footer{border-top:1px solid var(--line2);padding:28px 0;color:var(--mut);font-si
 @media(max-width:760px){.lesson-outline ol{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.lab-path,.lab-sweep,.lab-candle{animation:none;opacity:1;stroke-dashoffset:0}}
 /* Learn hub: lesson path and progress */
-article .start-path{list-style:none;padding:0;margin:22px 0 28px;max-width:none}
+article .start-path{display:block;list-style:none;padding:0;margin:22px 0 28px;max-width:none}
 article .start-path li{margin:0;border-bottom:1px solid var(--line2)}article .start-path li:first-child{border-top:1px solid var(--line2)}
 .start-path a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 6px;text-decoration:none}
 .start-path a:hover{background:rgba(255,255,255,.03)}

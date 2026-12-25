@@ -9,3 +9,5 @@ The browser check covers blank inputs and recovery, directional stops, minimum s
 The preview renderer used in local development is not a native Jekyll build. Confirm the GitHub Pages build after deployment.
 
 Run `node tests/friendly.browser.cjs` to check lesson progress, search, tap-to-explain terms, folded lesson text, hidden quiz answers, the homepage tools, the trade plan builder, redirects from old homepage links, internal links and mobile overflow on every page.
+
+With the site served locally, run `node --test tests/ask.test.cjs` to check the Ask box: everyday phrasings reach the right answer, requests for trade calls are declined, and off-topic questions are not guessed at. Answers live in `_data/answers.yml`; add a new question there and, if it matters, a phrasing to the test.
