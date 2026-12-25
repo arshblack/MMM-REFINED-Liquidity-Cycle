@@ -210,3 +210,5 @@
 
 @media(max-width:1000px){.desk-panel{order:2!important}.desk-grid .market-tool{order:1!important}}
 .desk-panel h3{font-weight:600}.desk-guide a{align-items:center}
+
+.desk-panel{background:#131316!important;box-shadow:none!important}#event-calendar h3{color:var(--ink);font-weight:600}
